@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Türkçe Embedding Modelleri Benchmark — Yönetici Özeti</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f2937; margin: 32px auto; max-width: 1120px; line-height: 1.5; padding: 0 20px; }
+  h1 { color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; }
+  h2 { color: #1e3a8a; margin-top: 28px; }
+  .meta { color: #475569; font-size: 0.92rem; margin-bottom: 20px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #1d4ed8; border-radius: 8px; padding: 14px; }
+  .kpi-title { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .kpi-val { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 6px; }
+  .kpi-sub { font-size: 0.85rem; color: #334155; margin-top: 4px; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 18px 0; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0; }
+  table.data-table th { background: #1e3a8a; color: white; padding: 9px 10px; text-align: left; }
+  table.data-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .chart-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 16px; }
+  .chart-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff; text-align: center; }
+  .chart-card img { max-width: 100%; height: auto; }
+  @media print { body { margin: 10px; } .chart-card { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <h1>Türkçe Embedding Modelleri Benchmark — Yönetici Özet Raporu</h1>
+  <div class="meta">
+    <strong>Tarih:</strong> 2026-12-13 18:53 &nbsp;|&nbsp;
+    <strong>Ortam:</strong> Yerel (MPS — Apple Silicon MPS) &nbsp;|&nbsp;
+    <strong>Doküman:</strong> SGK Fatura İnceleme Usul ve Esasları (fiue.pdf, 16 sayfa, 55 ortak chunk, 36 soru)
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-title">En Yüksek Türkçe Başarım</div>
+      <div class="kpi-val">Nomic-Embed-v2-MoE</div>
+      <div class="kpi-sub">Hit@1: %77.8 | MRR@5: 0.8481</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">En Verimli Türkçe Tokenizer</div>
+      <div class="kpi-val">Bilge-Embedding-1B (TÜBİTAK)</div>
+      <div class="kpi-sub">10,765 token (1.84 tok/kelime)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">En Hızlı İndeksleme</div>
+      <div class="kpi-val">Nomic-Embed-v2-MoE</div>
+      <div class="kpi-sub">16.0 chunk/sn | 92.8 ms/sorgu</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">En Düşük DB Depolama (1M)</div>
+      <div class="kpi-val">Nomic-Embed-v2-MoE</div>
+      <div class="kpi-sub">2.86 GB (FP32) / 1.43 GB (FP16)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Bilge-Embedding-1B Değerlendirmesi:</strong> Bilge-Embedding-1B, diğer modellerin ortalamasına kıyasla aynı SGK dokümanını %22.3 daha az token ile temsil etmiş; MRR@5 skorunda en yakın rakibine göre -0.3 puan fark oluşturmuştur (2048 boyutlu vektörleri nedeniyle 1M chunk başına 7.63 GB FP32 depolama gerektirir).
+  </div>
+
+  <h2>1. Ana Karşılaştırma Tablosu</h2>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Parametre</th>
+      <th>Max Token</th>
+      <th>Vektör Boyutu</th>
+      <th>Hit@1 (%)</th>
+      <th>Hit@3 (%)</th>
+      <th>Hit@5 (%)</th>
+      <th>MRR@5</th>
+      <th>STS Ayrım Marjı</th>
+      <th>fiue.pdf Toplam Token</th>
+      <th>Tek Sorgu (ms)</th>
+      <th>Hız (chunk/sn)</th>
+      <th>1M Chunk DB (GB, FP32)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>475M (305M aktif)</td>
+      <td>512</td>
+      <td>768</td>
+      <td>77.8</td>
+      <td>91.7</td>
+      <td>94.4</td>
+      <td>0.8481</td>
+      <td>0.0611</td>
+      <td>12678</td>
+      <td>92.8</td>
+      <td>16.0</td>
+      <td>2.86</td>
+    </tr>
+    <tr>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>1B (Türkçe)</td>
+      <td>8192</td>
+      <td>2048</td>
+      <td>75.0</td>
+      <td>94.4</td>
+      <td>97.2</td>
+      <td>0.8449</td>
+      <td>0.2943</td>
+      <td>10765</td>
+      <td>99.5</td>
+      <td>2.7</td>
+      <td>7.63</td>
+    </tr>
+    <tr>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>270M (text)</td>
+      <td>8192</td>
+      <td>768</td>
+      <td>69.4</td>
+      <td>94.4</td>
+      <td>94.4</td>
+      <td>0.8009</td>
+      <td>0.0225</td>
+      <td>16194</td>
+      <td>42.8</td>
+      <td>5.8</td>
+      <td>2.86</td>
+    </tr>
+    <tr>
+      <td>Multilingual-E5-Large</td>
+      <td>560M</td>
+      <td>512</td>
+      <td>1024</td>
+      <td>69.4</td>
+      <td>91.7</td>
+      <td>94.4</td>
+      <td>0.7972</td>
+      <td>0.0274</td>
+      <td>12678</td>
+      <td>37.5</td>
+      <td>6.6</td>
+      <td>3.81</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>2. Soru Kategorisine Göre MRR@5 Kırılımı</h2>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Kategori</th>
+      <th>Model</th>
+      <th>Doğrudan Kural</th>
+      <th>Günlük Türkçe / Paraphrase</th>
+      <th>Çeldiricili / İnce Ayrım</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>0.8917</td>
+      <td>0.7917</td>
+      <td>0.8611</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>0.8125</td>
+      <td>0.8750</td>
+      <td>0.8472</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>0.7778</td>
+      <td>0.7222</td>
+      <td>0.9028</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Multilingual-E5-Large</td>
+      <td>0.8361</td>
+      <td>0.6528</td>
+      <td>0.9028</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>3. Görsel Analizler</h2>
+  <div class="chart-grid">
+    <div class="chart-card"><img src="charts/01_retrieval_basarimi.png" alt="Retrieval Başarımı"></div>
+    <div class="chart-card"><img src="charts/02_kategori_kirilimi.png" alt="Kategori Kırılımı"></div>
+    <div class="chart-card"><img src="charts/03_tokenizer_verimliligi.png" alt="Tokenizer Verimliliği"></div>
+    <div class="chart-card"><img src="charts/04_hiz_ve_gecikme.png" alt="Hız ve Gecikme"></div>
+    <div class="chart-card"><img src="charts/05_karar_haritasi.png" alt="Karar Haritası"></div>
+  </div>
+</body>
+</html>

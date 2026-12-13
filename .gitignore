@@ -1,0 +1,37 @@
+# İndirilen embedding modelleri ve watsonx.ai ZIP paketleri
+models/
+model_zips/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.zip
+*.tar.gz
+
+# Python sanal ortamları ve önbellekler
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# İşletim sistemi ve geçici dosyalar
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Gizli anahtarlar / tokenlar
+.env
+.env.*

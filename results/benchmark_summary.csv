@@ -1,0 +1,5 @@
+﻿Model,Key,Parametre,Max Token,Vektör Boyutu,Hit@1 (%),Hit@3 (%),Hit@5 (%),MRR@5,STS Ayrım Marjı,STS Pozitif Ort.,STS Negatif Ort.,fiue.pdf Toplam Token,Token/Kelime,Yükleme (sn),Tek Sorgu (ms),Hız (chunk/sn),Hız (token/sn),Peak GPU (MB),Process RAM (MB),"100K Chunk DB (GB, FP32)","1M Chunk DB (GB, FP32)","1M Chunk DB (GB, FP16)"
+Nomic-Embed-v2-MoE,nomic-v2,475M (305M aktif),512,768,77.8,91.7,94.4,0.8481,0.0611,0.5254,0.4643,12678,2.17,7.48,92.8,16.0,4220.0,2341.8,1573.0,0.29,2.86,1.43
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,1B (Türkçe),8192,2048,75.0,94.4,97.2,0.8449,0.2943,0.7768,0.4825,10765,1.84,3.61,99.5,2.7,575.0,4261.1,572.2,0.76,7.63,3.81
+EmbeddingGemma-2 (Text),embeddinggemma-2,270M (text),8192,768,69.4,94.4,94.4,0.8009,0.0225,0.86,0.8376,16194,2.77,1.91,42.8,5.8,1844.0,1595.5,875.2,0.29,2.86,1.43
+Multilingual-E5-Large,e5-large,560M,512,1024,69.4,91.7,94.4,0.7972,0.0274,0.9044,0.877,12678,2.17,3.26,37.5,6.6,1745.0,1076.6,1637.6,0.38,3.81,1.91

@@ -1,0 +1,13 @@
+﻿Model,Key,Kategori,Hit@1 (%),Hit@3 (%),Hit@5 (%),MRR@5
+Multilingual-E5-Large,e5-large,Doğrudan Kural,75.0,91.7,100.0,0.8361
+Multilingual-E5-Large,e5-large,Günlük Türkçe / Paraphrase,50.0,83.3,83.3,0.6528
+Multilingual-E5-Large,e5-large,Çeldiricili / İnce Ayrım,83.3,100.0,100.0,0.9028
+EmbeddingGemma-2 (Text),embeddinggemma-2,Doğrudan Kural,66.7,91.7,91.7,0.7778
+EmbeddingGemma-2 (Text),embeddinggemma-2,Günlük Türkçe / Paraphrase,58.3,91.7,91.7,0.7222
+EmbeddingGemma-2 (Text),embeddinggemma-2,Çeldiricili / İnce Ayrım,83.3,100.0,100.0,0.9028
+Nomic-Embed-v2-MoE,nomic-v2,Doğrudan Kural,83.3,91.7,100.0,0.8917
+Nomic-Embed-v2-MoE,nomic-v2,Günlük Türkçe / Paraphrase,66.7,91.7,91.7,0.7917
+Nomic-Embed-v2-MoE,nomic-v2,Çeldiricili / İnce Ayrım,83.3,91.7,91.7,0.8611
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Doğrudan Kural,75.0,83.3,91.7,0.8125
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Günlük Türkçe / Paraphrase,75.0,100.0,100.0,0.875
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Çeldiricili / İnce Ayrım,75.0,100.0,100.0,0.8472

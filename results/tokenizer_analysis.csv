@@ -1,0 +1,5 @@
+﻿Model,Key,Max Token,fiue.pdf Toplam Token,Token / Kelime,Ortak Chunk Ort. Token,Ortak Chunk Maks. Token,Kırpılan Ortak Chunk,Model Kapasitesine Göre Chunk/Overlap,Model Bazlı Chunk Adedi,Uzun Bölüm Ort. Kayıp (%)
+Multilingual-E5-Large,e5-large,512,12678,2.17,263.7,427,0,384 / 64,51,49.7
+EmbeddingGemma-2 (Text),embeddinggemma-2,8192,16194,2.77,320.0,566,0,1024 / 128,39,0.0
+Nomic-Embed-v2-MoE,nomic-v2,512,12678,2.17,263.7,427,0,384 / 64,51,49.7
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,8192,10765,1.84,211.4,344,0,1024 / 128,33,0.0
