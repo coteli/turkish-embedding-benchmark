@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Türkçe Embedding Benchmark v2 — Yönetici Özet Raporu</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; margin: 28px auto; max-width: 1180px; line-height: 1.55; padding: 0 22px; background: #ffffff; }
+  h1 { color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; font-size: 1.75rem; }
+  h2 { color: #1e3a8a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; font-size: 1.25rem; }
+  h3 { color: #334155; margin-top: 20px; font-size: 1.05rem; }
+  .meta { color: #475569; font-size: 0.9rem; margin-bottom: 20px; background: #f8fafc; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #1d4ed8; border-radius: 8px; padding: 14px; }
+  .kpi.highlight { border-top-color: #dc2626; background: #fef2f2; }
+  .kpi.speed { border-top-color: #ea580c; }
+  .kpi-title { font-size: 0.76rem; text-transform: uppercase; color: #475569; font-weight: 700; letter-spacing: 0.03em; }
+  .kpi-val { font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-top: 6px; }
+  .kpi-sub { font-size: 0.83rem; color: #334155; margin-top: 4px; }
+  .callout { background: #eff6ff; border-left: 5px solid #2563eb; padding: 15px 18px; border-radius: 6px; margin: 18px 0; font-size: 0.94rem; }
+  .callout strong { color: #1e3a8a; }
+  .weight-note { font-size: 0.84rem; color: #475569; margin: 6px 0 14px; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 10px 0 18px; }
+  table.data-table th { background: #1e3a8a; color: #ffffff; padding: 8px 9px; text-align: left; font-weight: 600; }
+  table.data-table td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  table.tok-table td:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #0f172a; word-break: break-word; }
+  .chart-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 14px; }
+  .chart-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #ffffff; text-align: center; }
+  .chart-card img { max-width: 100%; height: auto; }
+  @media print { body { margin: 10px; } .chart-card, table { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <h1>Türkçe Embedding Modelleri Benchmark v2 — Yönetici Özet Raporu</h1>
+  <div class="meta">
+    <strong>Tarih:</strong> 2026-12-14 08:31 &nbsp;|&nbsp;
+    <strong>Ortam:</strong> watsonx.ai (CUDA — NVIDIA H200 MIG 1g.18gb) &nbsp;|&nbsp;
+    <strong>Doküman:</strong> SGK Fatura İnceleme Usul ve Esasları (fiue.pdf, 16 sayfa, 32 bölüm, 5,855 kelime) &nbsp;|&nbsp;
+    <strong>Test:</strong> 5 Chunk/Overlap Profili × 4 Model, 36 SGK Sorusu, 10 STS Çifti
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi highlight">
+      <div class="kpi-title">Kurumsal Türkçe RAG Kalite Lideri</div>
+      <div class="kpi-val">Bilge-Embedding-1B (TÜBİTAK)</div>
+      <div class="kpi-sub"><strong>95.6 / 100</strong> &nbsp;|&nbsp; Hit@5: %100.0 &nbsp;|&nbsp; MRR@5: 0.9106</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Günlük Türkçe &amp; Anlamsal Ayrım</div>
+      <div class="kpi-val">Bilge-Embedding-1B (TÜBİTAK)</div>
+      <div class="kpi-sub">Günlük TR MRR@5: <strong>0.9333</strong> &nbsp;|&nbsp; STS Marjı: <strong>0.2932</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Türkçe Tokenizer &amp; Uzun Bağlam</div>
+      <div class="kpi-val">Bilge-Embedding-1B (TÜBİTAK)</div>
+      <div class="kpi-sub">10,765 token (1.84 tok/kelime) &nbsp;|&nbsp; %0 Kesilme</div>
+    </div>
+    <div class="kpi speed">
+      <div class="kpi-title">Hız &amp; Depolama Verimliliği Lideri</div>
+      <div class="kpi-val">Multilingual-E5-Large</div>
+      <div class="kpi-sub">328.1 ch/sn &nbsp;|&nbsp; 1M DB: 3.81 GB (FP32)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Yönetici Özeti ve Mimari Tavsiye:</strong> Bilge-Embedding-1B (TÜBİTAK), Çok Kriterli Kurumsal Türkçe RAG Puan Kartında 95.6/100 puanla genel kalite lideri olmuştur. Özellikle vatandaş/uzman günlük Türkçe sorularında (MRR@5: 0.9333), RAG bağlam kapsamasında (Hit@5: %100.0), zıt/çeldirici ayıklamada (STS Ayrım Marjı: 0.2932 — en yakın rakibinin 4.8 katı), Türkçe token verimliliğinde (rakiplerin ortalamasından %22.3 daha az token) ve 8.192 token uzun bağlamda (%0 kesilme kaybı) belirgin üstünlük sağlamaktadır. Takas noktası 2048 boyutlu vektörlerin depolama maliyeti (1M chunk FP32: 7.63 GB, FP16: 3.81 GB) ve 1.3B decoder mimarisinin toplu indeksleme hızıdır; bu nedenle yüksek kaliteli Türkçe kurumsal RAG için Bilge-Embedding-1B (+ birebir SUT kodu eşleşmeleri için BM25 hibrit arama), yüksek hız/düşük bütçeli kısa-chunk indeksler için ise Nomic-Embed-v2-MoE önerilir.
+  </div>
+  <div class="weight-note">
+    <strong>Kurumsal Türkçe RAG Kalite Skoru (100 Puan) Ağırlıkları:</strong>
+    %30 Genel Retrieval (MRR@5) + %20 RAG Kapsama (Hit@5) + %20 Günlük Türkçe Anlama (Paraphrase MRR@5) + %15 STS Anlamsal Ayrım Gücü + %15 Uzun Bağlam (%0 Kesilme) &amp; Türkçe Tokenizer Verimliliği. Hız ve Depolama maliyeti şeffaflık için ayrı eksende değerlendirilir.
+  </div>
+
+  <h2>1. Metrik Rehberi — Başarım Kavramları Ne Anlama Gelir?</h2>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metrik</th>
+      <th>Ne Ölçer?</th>
+      <th>Kurumsal RAG'da Önemi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hit@1 (%)</td>
+      <td>Doğru SGK kuralını içeren doküman parçasının 1. sırada (en tepede) gelme yüzdesi.</td>
+      <td>Tek cevaplı doğrudan aramalarda ilk isabet keskinliğini gösterir.</td>
+    </tr>
+    <tr>
+      <td>Hit@3 (%)</td>
+      <td>Doğru doküman parçasının en yakın ilk 3 sonuç içinde yer alma yüzdesi.</td>
+      <td>LLM'e dar bağlam (Top-3) verilen hızlı RAG hatlarında doğru cevabın yakalanma gücüdür.</td>
+    </tr>
+    <tr>
+      <td>Hit@5 (%)</td>
+      <td>Doğru doküman parçasının en yakın ilk 5 sonuç içinde yer alma yüzdesi.</td>
+      <td>Standart RAG (Top-5 bağlam) için en kritik kapsamadır; %97–%100 arası değerler LLM'in doğru mevzuatı neredeyse hiç kaçırmadığını gösterir.</td>
+    </tr>
+    <tr>
+      <td>MRR@5</td>
+      <td>Mean Reciprocal Rank — doğru sonucun ilk 5 içindeki sırasının (1., 2., 3. ... -&gt; 1.0, 0.5, 0.33) ortalamasıdır.</td>
+      <td>Doğru bilginin sadece bulunmasını değil, üst sıralarda gelmesini ödüllendirir (1,00 mükemmel).</td>
+    </tr>
+    <tr>
+      <td>STS Ayrım Marjı</td>
+      <td>Eş anlamlı Türkçe cümle çiftlerinin ortalama benzerliği ile zıt/çeldirici çiftlerin ortalaması arasındaki fark.</td>
+      <td>Yüksek marj, 'ilgisiz dokümanları eleme eşiği' (threshold) koymayı ve LLM halüsinasyonunu engellemeyi kolaylaştırır.</td>
+    </tr>
+    <tr>
+      <td>Token / Kelime &amp; Kayıp (%)</td>
+      <td>Bir Türkçe kelimenin ortalama kaç alt-parçaya bölündüğü ve uzun bölümlerde 512-token sınırı nedeniyle kesilme oranı.</td>
+      <td>Daha düşük token/kelime oranı Türkçe'yi parçalamadan anlama ve aynı bağlam penceresine daha fazla mevzuat sığdırma demektir.</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>2. Test Soru Kategorileri ve Gerçek SGK Örnekleri</h2>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Kategori</th>
+      <th>Ölçülen Yetenek</th>
+      <th>Örnek Soru 1</th>
+      <th>Örnek Soru 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Doğrudan Kural</td>
+      <td>Mevzuat terminolojisi veya SUT işlem kodu içeren doğrudan kural soruları.</td>
+      <td>(Q01) Usul ve Esaslar ile SUT hükümleri arasında farklılık oluşursa hangisi geçerli olur?</td>
+      <td>(Q06) 550050 Hasta kontrollü analjezi işlemi hangi ameliyatlarda veya vakalarda ödenebilir?</td>
+    </tr>
+    <tr>
+      <td>Günlük Türkçe / Paraphrase</td>
+      <td>SUT kodu veya tıbbi terim kullanmadan günlük Türkçe ile sorulan anlamsal eşleştirme soruları.</td>
+      <td>(Q14) Ağızdan normal beslenebilen bir hastaya damardan beslenme desteği verilirse Kurum bunun parasını öder mi?</td>
+      <td>(Q21) Kalp damarındaki darlık yüzde kaç aralığındaysa damar içi basınç ölçümü işlemi ödenir?</td>
+    </tr>
+    <tr>
+      <td>Çeldiricili / İnce Ayrım</td>
+      <td>Aynı konunun (ör. sünnet, kültür, fotoğraf) farklı branşlardaki ince istisnalarını ayırt etme soruları.</td>
+      <td>(Q26) Kan kültürü yapılan hastalarda boyasız direkt mikroskobik inceleme birlikte fatura edilirse nasıl ödenir?</td>
+      <td>(Q28) Sünnet ile birlikte üretra dilatasyonu fatura edildiğinde hangi istisna dışında ödeme yapılmaz?</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h3>Modellerin Ayrıştığı Somut SGK Soruları (Top-5 Sıralaması)</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>ID</th>
+      <th>Kategori</th>
+      <th>Soru</th>
+      <th>Bilge-Embedding-1B (TÜBİTAK)</th>
+      <th>EmbeddingGemma-2 (Text)</th>
+      <th>Multilingual-E5-Large</th>
+      <th>Nomic-Embed-v2-MoE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Q05</td>
+      <td>Doğrudan Kural</td>
+      <td>Hizmet detay belgesinde hastanın telefon numarası veya adres bilgisinin bulunmaması kesinti nedeni midir?</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Q13</td>
+      <td>Günlük Türkçe / Paraphrase</td>
+      <td>Hastaya önerilen en yüksek miktarın üzerinde ilaç verilmişse fazla kısım için SGK ödeme yapar mı?</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#2</td>
+      <td>#1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Q14</td>
+      <td>Günlük Türkçe / Paraphrase</td>
+      <td>Ağızdan normal beslenebilen bir hastaya damardan beslenme desteği verilirse Kurum bunun parasını öder mi?</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>Top-5 Dışı</td>
+      <td>#2</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Q19</td>
+      <td>Günlük Türkçe / Paraphrase</td>
+      <td>Nefes ölçüm testi değerleri düşük çıkan hastada solunum yolunu uyarma testi ödenir mi?</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Q21</td>
+      <td>Günlük Türkçe / Paraphrase</td>
+      <td>Kalp damarındaki darlık yüzde kaç aralığındaysa damar içi basınç ölçümü işlemi ödenir?</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>#2</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Q28</td>
+      <td>Çeldiricili / İnce Ayrım</td>
+      <td>Sünnet ile birlikte üretra dilatasyonu fatura edildiğinde hangi istisna dışında ödeme yapılmaz?</td>
+      <td>#3</td>
+      <td>#1</td>
+      <td>#2</td>
+      <td>Top-5 Dışı</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>3. Türkçe Tokenizer Karşılaştırma Vitrini (Gerçek Parçalanma Örnekleri)</h2>
+  <p style="font-size:0.88rem;color:#475569;">Aşağıdaki örnekler aynı Türkçe SGK cümlelerinin her modelde kaç parçaya bölündüğünü gösterir. <code>·</code> karakteri kelime başındaki boşluğu temsil eder; daha az parça Türkçe eklemeli yapının bozulmadan temsil edildiğini gösterir.</p>
+  <table class="dataframe data-table tok-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Örnek</th>
+      <th>Model</th>
+      <th>Kelime</th>
+      <th>Token</th>
+      <th>Token/Kelime</th>
+      <th>Token Dökümü</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Eklemeli Mevzuat Türkçesi</td>
+      <td>Multilingual-E5-Large</td>
+      <td>9</td>
+      <td>35</td>
+      <td>3.89</td>
+      <td>Fa | tura | landı | rılma | masına | dikkat | ed | ilmelidir | ; | e | pik | riz | lerinde | lez | yon | un | lokal | iz | asyonu | belirt | il | me | miş | se | öde | n | me | me | / | kes | inti | gerek | çe | sidir | .</td>
+    </tr>
+    <tr>
+      <td>SUT Kodlu Tıbbi Kural</td>
+      <td>Multilingual-E5-Large</td>
+      <td>12</td>
+      <td>37</td>
+      <td>3.08</td>
+      <td>62 | 15 | 10 | / | P | 62 | 15 | 10 | Hidro | s | elek | tomi | işlemi | ile | birlikte | aynı | tarafta | ki | 6 | 21 | 680 | / | P | 62 | 16 | 80 | Test | i | kül | er | fiks | asyon | işlemi | öde | n | mez | ...</td>
+    </tr>
+    <tr>
+      <td>Uzun Çekimli Türkçe Kelimeler</td>
+      <td>Multilingual-E5-Large</td>
+      <td>6</td>
+      <td>29</td>
+      <td>4.83</td>
+      <td>Fa | tura | landı | r | ılabilir | lik | , | değerlendiril | ebilme | si | , | yararlan | dır | dığı | , | uy | uş | maz | lıkları | n | , | gerçekleştir | ilmiş | , | sürdür | ül | ebilir | liği | .</td>
+    </tr>
+    <tr>
+      <td>Eklemeli Mevzuat Türkçesi</td>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>9</td>
+      <td>36</td>
+      <td>4.00</td>
+      <td>Fat | ural | andır | ıl | mam | asına | ·dikkat | ·edil | melidir | ; | ·ep | ik | riz | lerinde | ·le | zy | on | un | ·lokal | iz | asyonu | ·belirt | il | memiş | se | ·ö | den | meme | / | kes | inti | ·gerek | ç | es | idir | .</td>
+    </tr>
+    <tr>
+      <td>SUT Kodlu Tıbbi Kural</td>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>12</td>
+      <td>51</td>
+      <td>4.25</td>
+      <td>6 | 2 | 1 | 5 | 1 | 0 | / | P | 6 | 2 | 1 | 5 | 1 | 0 | ·Hid | rose | lekt | omi | ·işlemi | ·ile | ·birlikte | ·aynı | ·tara | ft | aki | · | 6 | 2 | 1 | 6 | 8 | 0 | / | P | 6 | 2 | ...</td>
+    </tr>
+    <tr>
+      <td>Uzun Çekimli Türkçe Kelimeler</td>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>6</td>
+      <td>35</td>
+      <td>5.83</td>
+      <td>Fat | ural | andır | ıl | abil | irlik | , | ·değerlend | ir | ile | bil | mesi | , | ·yar | ar | landı | rd | ığı | , | ·u | yu | ş | maz | lık | ların | , | ·gerçekleştir | ilmiş | , | ·sür | dürü | le | bilir | liği | .</td>
+    </tr>
+    <tr>
+      <td>Eklemeli Mevzuat Türkçesi</td>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>9</td>
+      <td>35</td>
+      <td>3.89</td>
+      <td>Fa | tura | landı | rılma | masına | dikkat | ed | ilmelidir | ; | e | pik | riz | lerinde | lez | yon | un | lokal | iz | asyonu | belirt | il | me | miş | se | öde | n | me | me | / | kes | inti | gerek | çe | sidir | .</td>
+    </tr>
+    <tr>
+      <td>SUT Kodlu Tıbbi Kural</td>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>12</td>
+      <td>37</td>
+      <td>3.08</td>
+      <td>62 | 15 | 10 | / | P | 62 | 15 | 10 | Hidro | s | elek | tomi | işlemi | ile | birlikte | aynı | tarafta | ki | 6 | 21 | 680 | / | P | 62 | 16 | 80 | Test | i | kül | er | fiks | asyon | işlemi | öde | n | mez | ...</td>
+    </tr>
+    <tr>
+      <td>Uzun Çekimli Türkçe Kelimeler</td>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>6</td>
+      <td>29</td>
+      <td>4.83</td>
+      <td>Fa | tura | landı | r | ılabilir | lik | , | değerlendiril | ebilme | si | , | yararlan | dır | dığı | , | uy | uş | maz | lıkları | n | , | gerçekleştir | ilmiş | , | sürdür | ül | ebilir | liği | .</td>
+    </tr>
+    <tr>
+      <td>Eklemeli Mevzuat Türkçesi</td>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>9</td>
+      <td>25</td>
+      <td>2.78</td>
+      <td>F | atural | andır | ıl | mamasına | ·dikkat | ·edilmelidir | ; | ·epik | riz | lerinde | ·lezyon | un | ·lokal | izasyonu | ·belirtilmemiş | se | ·öden | meme | /k | es | inti | ·gerekç | esidir | .</td>
+    </tr>
+    <tr>
+      <td>SUT Kodlu Tıbbi Kural</td>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>12</td>
+      <td>28</td>
+      <td>2.33</td>
+      <td>621 | 510 | /P | 621 | 510 | ·Hidro | sel | ektomi | ·işlemi | ·ile | ·birlikte | ·aynı | ·taraftaki | · | 621 | 680 | /P | 621 | 680 | ·Test | iküler | ·fik | s | asyon | ·işlemi | ·öden | mez | .</td>
+    </tr>
+    <tr>
+      <td>Uzun Çekimli Türkçe Kelimeler</td>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>6</td>
+      <td>17</td>
+      <td>2.83</td>
+      <td>F | atural | andır | ılabilirlik | , | ·değerlendir | ilebilmesi | , | ·yararlandır | dığı | , | ·uyuşmazlıkların | , | ·gerçekleştirilmiş | , | ·sürdürülebilirliği | .</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>4. Model Bazlı Optimize Edilmiş Ana Karşılaştırma Tablosu</h2>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Seçilen Chunk/Overlap</th>
+      <th>Chunk Adedi</th>
+      <th>Kurumsal RAG Kalite Skoru (100)</th>
+      <th>Hit@1 (%)</th>
+      <th>Hit@3 (%)</th>
+      <th>Hit@5 (%)</th>
+      <th>MRR@5</th>
+      <th>Günlük TR MRR@5</th>
+      <th>STS Ayrım Marjı</th>
+      <th>fiue.pdf Toplam Token</th>
+      <th>Uzun Bölüm Kayıp (%)</th>
+      <th>Tek Sorgu (ms)</th>
+      <th>Hız (chunk/sn)</th>
+      <th>1M Chunk DB (GB, FP32)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>120w / 20w (Kısa)</td>
+      <td>74</td>
+      <td>95.6</td>
+      <td>86.1</td>
+      <td>94.4</td>
+      <td>100.0</td>
+      <td>0.9106</td>
+      <td>0.9333</td>
+      <td>0.2932</td>
+      <td>10765</td>
+      <td>0.0</td>
+      <td>9.4</td>
+      <td>132.0</td>
+      <td>7.63</td>
+    </tr>
+    <tr>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>80w / 15w (İnce Madde)</td>
+      <td>109</td>
+      <td>78.8</td>
+      <td>91.7</td>
+      <td>94.4</td>
+      <td>94.4</td>
+      <td>0.9306</td>
+      <td>0.9167</td>
+      <td>0.0228</td>
+      <td>16194</td>
+      <td>0.0</td>
+      <td>20.2</td>
+      <td>151.6</td>
+      <td>2.86</td>
+    </tr>
+    <tr>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>120w / 20w (Kısa)</td>
+      <td>74</td>
+      <td>76.2</td>
+      <td>83.3</td>
+      <td>94.4</td>
+      <td>97.2</td>
+      <td>0.8958</td>
+      <td>0.8333</td>
+      <td>0.0611</td>
+      <td>12678</td>
+      <td>49.7</td>
+      <td>17.9</td>
+      <td>71.0</td>
+      <td>2.86</td>
+    </tr>
+    <tr>
+      <td>Multilingual-E5-Large</td>
+      <td>80w / 15w (İnce Madde)</td>
+      <td>109</td>
+      <td>73.3</td>
+      <td>86.1</td>
+      <td>94.4</td>
+      <td>94.4</td>
+      <td>0.9028</td>
+      <td>0.7917</td>
+      <td>0.0270</td>
+      <td>12678</td>
+      <td>49.7</td>
+      <td>8.3</td>
+      <td>328.1</td>
+      <td>3.81</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h3>4.1. Chunk &amp; Overlap Optimizasyon Matrisi (5 Profil × 4 Model — MRR@5)</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Profil Etiketi</th>
+      <th>Model</th>
+      <th>80w / 15w (İnce Madde)</th>
+      <th>120w / 20w (Kısa)</th>
+      <th>160w / 30w (Standart v1)</th>
+      <th>240w / 45w (Orta-Uzun)</th>
+      <th>400w / 75w (Uzun Bağlam)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>0.8935</td>
+      <td>0.9106</td>
+      <td>0.8449</td>
+      <td>0.7972</td>
+      <td>0.8023</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>0.9306</td>
+      <td>0.8690</td>
+      <td>0.7685</td>
+      <td>0.8028</td>
+      <td>0.7718</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>0.8958</td>
+      <td>0.8958</td>
+      <td>0.8481</td>
+      <td>0.8412 (kırp:6)</td>
+      <td>0.7963 (kırp:11)</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Multilingual-E5-Large</td>
+      <td>0.9028</td>
+      <td>0.8495</td>
+      <td>0.8088</td>
+      <td>0.8287 (kırp:6)</td>
+      <td>0.7847 (kırp:11)</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h3>4.2. Adil Sabit Korpus Kıyaslaması (Standart 160w/30w, 55 Chunk)</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Kurumsal RAG Kalite Skoru (100)</th>
+      <th>Hit@1 (%)</th>
+      <th>Hit@3 (%)</th>
+      <th>Hit@5 (%)</th>
+      <th>MRR@5</th>
+      <th>Günlük TR MRR@5</th>
+      <th>STS Ayrım Marjı</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bilge-Embedding-1B (TÜBİTAK)</td>
+      <td>92.0</td>
+      <td>75.0</td>
+      <td>94.4</td>
+      <td>97.2</td>
+      <td>0.8449</td>
+      <td>0.8750</td>
+      <td>0.2932</td>
+    </tr>
+    <tr>
+      <td>Nomic-Embed-v2-MoE</td>
+      <td>73.4</td>
+      <td>77.8</td>
+      <td>91.7</td>
+      <td>94.4</td>
+      <td>0.8481</td>
+      <td>0.7917</td>
+      <td>0.0611</td>
+    </tr>
+    <tr>
+      <td>EmbeddingGemma-2 (Text)</td>
+      <td>69.2</td>
+      <td>63.9</td>
+      <td>94.4</td>
+      <td>94.4</td>
+      <td>0.7685</td>
+      <td>0.6806</td>
+      <td>0.0228</td>
+    </tr>
+    <tr>
+      <td>Multilingual-E5-Large</td>
+      <td>68.4</td>
+      <td>72.2</td>
+      <td>88.9</td>
+      <td>94.4</td>
+      <td>0.8088</td>
+      <td>0.6875</td>
+      <td>0.0270</td>
+    </tr>
+  </tbody>
+</table>
+  
+    <h3>Bilge-Embedding-1B Resmî Prompt Etkisi (Standart 160w/30w Korpus)</h3>
+    <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Prompt Tipi</th>
+      <th>Hit@1 (%)</th>
+      <th>Hit@3 (%)</th>
+      <th>Hit@5 (%)</th>
+      <th>MRR@5</th>
+      <th>Günlük TR MRR@5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Varsayılan (prompt_name='query')</td>
+      <td>75.0</td>
+      <td>94.4</td>
+      <td>97.2</td>
+      <td>0.8449</td>
+      <td>0.8750</td>
+    </tr>
+    <tr>
+      <td>Resmî Mevzuat Yönergesi (README)</td>
+      <td>75.0</td>
+      <td>94.4</td>
+      <td>94.4</td>
+      <td>0.8287</td>
+      <td>0.9028</td>
+    </tr>
+  </tbody>
+</table>
+    
+
+  <h2>5. Görsel Analizler</h2>
+  <div class="chart-grid">
+    <div class="chart-card"><img src="charts/01_kurumsal_rag_skorkarti.png" alt="Kurumsal RAG Skor Kartı"></div>
+    <div class="chart-card"><img src="charts/02_retrieval_basarimi.png" alt="Retrieval Başarımı"></div>
+    <div class="chart-card"><img src="charts/03_kategori_kirilimi.png" alt="Kategori Kırılımı"></div>
+    <div class="chart-card"><img src="charts/04_chunk_overlap_optimizasyonu.png" alt="Chunk & Overlap Optimizasyonu"></div>
+    <div class="chart-card"><img src="charts/05_tokenizer_verimliligi.png" alt="Tokenizer Verimliliği"></div>
+    <div class="chart-card"><img src="charts/06_karar_haritasi.png" alt="Yönetici Karar Haritası"></div>
+  </div>
+</body>
+</html>

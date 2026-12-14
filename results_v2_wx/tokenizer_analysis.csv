@@ -1,0 +1,5 @@
+﻿Model,Key,Max Token,fiue.pdf Toplam Token,Token / Kelime,En İyi Profil,En İyi Profil Ort. Token,Model Bazlı Chunk Adedi,Uzun Bölüm Ort. Kayıp (%)
+Multilingual-E5-Large,e5-large,512,12678,2.17,80w / 15w (İnce Madde),148.4,51,49.7
+EmbeddingGemma-2 (Text),embeddinggemma-2,8192,16194,2.77,80w / 15w (İnce Madde),178.0,39,0.0
+Nomic-Embed-v2-MoE,nomic-v2,512,12678,2.17,120w / 20w (Kısa),203.1,51,49.7
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,8192,10765,1.84,120w / 20w (Kısa),162.1,33,0.0
