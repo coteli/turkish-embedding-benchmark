@@ -1,13 +1,15 @@
 # Türkçe Embedding Benchmark v3 — Kurulum ve Çalıştırma Rehberi (MacBook M2 & watsonx.ai)
 
-Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)** ile **SGK Sağlık Uygulama Tebliği (`sut.pdf`, 258 sayfa)** birleşik mevzuat korpusu (toplam **274 sayfa, 455 bölüm/madde**) üzerinde 4 embedding modelini ve **BM25 / Hibrit (RRF)** aramayı tek bir taşınabilir notebook (**`turkish_embedding_benchmark_v3.ipynb`**) içinde karşılaştırır:
+Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)** ile **SGK Sağlık Uygulama Tebliği (`sut.pdf`, 258 sayfa)** birleşik mevzuat korpusu (toplam **274 sayfa, 455 bölüm/madde**) üzerinde 6 embedding modelini ve **BM25 / Hibrit (RRF)** aramayı tek bir taşınabilir notebook (**`turkish_embedding_benchmark_v3.ipynb`**) içinde karşılaştırır:
 
 | Model Anahtarı | Hugging Face ID | Parametre | Doğal Boyut (MRL) | Max Token | Özel Not |
 |---|---|---:|---:|---:|---|
 | `e5-large` | `intfloat/multilingual-e5-large` | ~560M | 1024 | 512 | `query:` / `passage:` öneki |
+| `bge-m3` | `BAAI/bge-m3` | ~568M | 1024 | 8.192 | Öneksiz kullanım, 8K çok dilli uzun bağlam (MIT) |
 | `embeddinggemma-2` | `google/embeddinggemma-2` | ~270M (text) | 768 (512/256/128) | 8.192 | `vision_config=None, audio_config=None`, FP16 yasak (BF16/FP32), **gated** |
 | `nomic-v2` | `nomic-ai/nomic-embed-text-v2-moe` | ~475M (~305M aktif) | 768 (256) | 512 | `trust_remote_code=True`, `einops` gerekli, offline `auto_map` yerelleştirmeli |
 | `bilge-1b` | `BILGEM-AI/Bilge-embedding-1B` | ~1.3B | 2048 | 8.192* | Türkçe odaklı (TÜBİTAK BİLGEM), `trust_remote_code=True`, **gated** |
+| `qwen3-4b` | `Qwen/Qwen3-Embedding-4B` | ~4B | 2560 (1024/768/512/256) | 32.768 | Görev yönergeli (`Instruct:`), `padding_side="left"`, 32K bağlam (Apache 2.0) |
 
 *\*Bilge-embedding-1B mimarisi 8.192 token destekler; kontrastif eğitim 2.048 token'a kadar optimize edilmiştir.*
 
@@ -20,7 +22,7 @@ Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)**
 Çalışma zamanında gereken dosyalar yalnızca şunlardır:
 1. `fiue.pdf`
 2. `sut.pdf`
-3. 4 model ağırlığı (yerelde `./models/<model_klasoru>` veya çevrimiçi HF önbelleği; watsonx.ai üzerinde Data Asset `.zip` paketleri).
+3. 6 model ağırlığı (yerelde `./models/<model_klasoru>` veya çevrimiçi HF önbelleği; watsonx.ai üzerinde Data Asset `.zip` paketleri).
 
 ---
 
@@ -30,10 +32,10 @@ Notebook modelleri **sıralı** olarak yükler; her model bitiminde GPU VRAM / s
 
 | Kaynak | Minimum Güvenli | Önerilen (İdeal) | Gerekçe |
 |---|---|---|---|
-| **GPU** | `1g.18gb` (18 GB VRAM) | `1g.18gb` (BF16 destekli) | En büyük model (`Bilge-embedding-1B`) BF16'da ~5 GB VRAM kullanır. |
-| **CPU** | 4 vCPU | 4–8 vCPU | 274 sayfa PDF ayrıştırma, BM25, ZIP açma ve bootstrap testleri için. |
-| **RAM** | 16 GB | **24 GB veya 32 GB** | 1.3B ağırlıkların diskten RAM'e okunup GPU'ya aktarımı sırasında OOM riskini önler. |
-| **Ephemeral `/tmp`** | 8 GB | 15+ GB | `CLEANUP_TMP_AFTER_MODEL = True` ayarıyla aynı anda yalnızca 1 model açılır. |
+| **GPU** | `1g.18gb` (16–18 GB VRAM) | `1g.18gb` (BF16 destekli) | En büyük model (`Qwen3-Embedding-4B`) BF16'da ~8,5–9,5 GB VRAM kullanır. |
+| **CPU** | 4 vCPU | 4–8 vCPU | 274 sayfa PDF ayrıştırma, BM25, ZIP açma ve istatistik testleri için. |
+| **RAM** | 16 GB | **24 GB veya 32 GB** | 4B ağırlıkların diskten RAM'e okunup GPU'ya aktarımı sırasında OOM riskini önler. |
+| **Ephemeral `/tmp`** | 10 GB | 16+ GB | `CLEANUP_TMP_AFTER_MODEL = True` ayarıyla aynı anda yalnızca 1 model açılır (~7,7 GB maks.). |
 
 ### Gerekli Python Paketleri (Air-Gapped Ortam İçin)
 Notebook başındaki bağımlılık hücresi paketler kuruluysa hiçbir ağ isteği yapmaz. Kurum içi runtime'da şu paketler bulunmalıdır:
@@ -51,11 +53,13 @@ psutil
 
 ### watsonx.ai Project > Assets Bölümüne Yüklenecek Data Asset'ler
 1. `multilingual-e5-large.zip`
-2. `embeddinggemma-2.zip`
-3. `nomic-embed-text-v2-moe.zip`
-4. `bilge-embedding-1b.zip`
-5. `fiue.pdf`
-6. `sut.pdf`
+2. `bge-m3.zip` *(Not: HF deposunu paketlerken `onnx/` ve `imgs/` klasörlerini hariç tutmak ZIP boyutunu ~4,3 GB yerine ~2,1 GB'da tutar)*
+3. `embeddinggemma-2.zip`
+4. `nomic-embed-text-v2-moe.zip`
+5. `bilge-embedding-1b.zip`
+6. `qwen3-embedding-4b.zip`
+7. `fiue.pdf`
+8. `sut.pdf`
 
 Ardından `turkish_embedding_benchmark_v3.ipynb` dosyasını projeye aktarın ve **hiçbir parametreyi değiştirmeden** çalıştırın:
 - Notebook `ibm_watson_studio_lib` ortamını otomatik algılar (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).

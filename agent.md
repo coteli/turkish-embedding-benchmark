@@ -18,16 +18,18 @@ Bu proje, **Sosyal Güvenlik Kurumu (SGK)** kurumsal RAG ve anlamsal arama senar
 
 ---
 
-## 2. Değerlendirilen 4 Embedding Modeli ve Kritik Teknik Kurallar
+## 2. Değerlendirilen 6 Embedding Modeli ve Kritik Teknik Kurallar
 
 | Anahtar | Model (`repo_id`) | Parametre | Vektör Boyutu | Max Token | Eşit Bütçeli Resmî Sorgu Yönergeleri (`Dev` Seçimli) | Özel Teknik Gereksinim / Dikkat Noktası |
 |---|---|---:|---:|---:|---|---|
 | `bilge-1b` | `BILGEM-AI/Bilge-embedding-1B` | 1.3B (Türkçe) | 2048 | 8.192 *(2.048 kontrastif optimize)* | (1) `prompt_name="query"`, (2) Resmî mevzuat yönergesi (`Yönerge: Verilen soruya cevap veren mevzuat maddesini getirin\nSorgu: `); dokümanda `prompt_name="document"` | `trust_remote_code=True`, Hugging Face'te **gated**. Byte-level BPE tokenizer `tokenizer.decode([tid])` ile çözümlenir. |
+| `qwen3-4b` | `Qwen/Qwen3-Embedding-4B` | 4B | 2560 *(MRL: 1024/768/512/256)* | 32.768 | (1) `prompt_name="query"`, (2) Resmî İngilizce görev yönergesi (`Instruct: Given a Turkish social security or healthcare regulation question...\nQuery:`); doküman yönergesiz | `padding_side="left"`, `transformers>=4.51.0` (watsonx `5.27.1` tam uyumlu), `encode_batch_cuda=8`. BF16'da ~8,5–9,5 GB VRAM ile `1g.18gb` MIG dilimine sığar. |
+| `bge-m3` | `BAAI/bge-m3` | 568M | 1024 | 8.192 | Öneksiz ham sorgu ve doküman (`{bölüm} \| {metin}`) | XLM-RoBERTa RetroMAE 8K uzun bağlam. ZIP paketlerken `onnx/` hariç tutulabilir; `resolve_model_source` alt klasör `onnx/config.json` dosyalarını otomatik filtreler. |
 | `embeddinggemma-2` | `google/embeddinggemma-2` | ~270M *(text-only)* | 768 *(MRL: 512/256/128)* | 8.192 | (1) `prompt_name="SearchQuery"`, (2) `prompt_name="QuestionAnswering"`; dokümanda `title: {bölüm} \| text: {metin}` | `config_kwargs={"vision_config": None, "audio_config": None}` ile text-only yüklenir. **Asla `float16` kullanılmaz** (BF16 veya FP32). `torchvision`, `transformers>=5.18.0`, `sentence-transformers>=6.1.0` gerektirir. |
 | `nomic-v2` | `nomic-ai/nomic-embed-text-v2-moe` | 475M *(305M aktif MoE)* | 768 *(MRL: 256)* | 512 | `search_query: ...`; dokümanda `search_document: {bölüm} \| {metin}` | `trust_remote_code=True`, `einops` gerektirir. Harici `auto_map` referansları `localize_offline_model_config(...)` ile yerelleştirilir; `transformers>=5.x` için `PreTrainedModel.get_extended_attention_mask` yaması şarttır. |
 | `e5-large` | `intfloat/multilingual-e5-large` | 560M | 1024 | 512 | `query: ...`; dokümanda `passage: {bölüm} \| {metin}` | Standart XLM-RoBERTa SentencePiece tokenizer. |
 
-*5. sistem olarak saf `numpy` **Okapi BM25** (`Tam Kelime` vs `Türkçe F5 Önek Kök`, dev kümesinde seçilir) ve her modelin **`Dense + BM25` RRF (`k=60`)** hibrit birleşimi aynı tablolarda raporlanır.*
+*7. sistem olarak saf `numpy` **Okapi BM25** (`Tam Kelime` vs `Türkçe F5 Önek Kök`, dev kümesinde seçilir) ve her modelin **`Dense + BM25` RRF (`k=60`)** hibrit birleşimi aynı tablolarda raporlanır.*
 
 ---
 
@@ -106,12 +108,12 @@ NotebookClient(nb, timeout=14400, kernel_name='python3', resources={'metadata': 
 nbformat.write(nb, 'turkish_embedding_benchmark_v3.ipynb')
 "
 ```
-- **watsonx.ai üzerinde çalıştırma:** Projeye Data Asset olarak 4 model `.zip` paketi + `fiue.pdf` + `sut.pdf` yüklenir ve `turkish_embedding_benchmark_v3.ipynb` **hiçbir kod değişikliği yapılmadan** çalıştırılır. Notebook ortamı otomatik algılar, çıktıları `results_v3_wx/` dizinine yazar ve `yonetici_ozeti.html` ile `results_v3_wx_bundle.zip` arşivini proje Data Asset'i olarak kaydeder.
+- **watsonx.ai üzerinde çalıştırma:** Projeye Data Asset olarak 6 model `.zip` paketi + `fiue.pdf` + `sut.pdf` yüklenir ve `turkish_embedding_benchmark_v3.ipynb` **hiçbir kod değişikliği yapılmadan** çalıştırılır. Notebook ortamı otomatik algılar, çıktıları `results_v3_wx/` dizinine yazar ve `yonetici_ozeti.html` ile `results_v3_wx_bundle.zip` arşivini proje Data Asset'i olarak kaydeder.
 
 ### 6.2. Gelecek Ajanlar İçin Zorunlu Kurallar
 - **Tek dosya kuralını koru:** Harici yardımcı `.py` betikleri veya harici soru `.json` dosyaları ekleme; tüm akış `turkish_embedding_benchmark_v3.ipynb` içinde kendi kendine yeten biçimde kalmalıdır.
 - **Air-gapped uyumluluğunu bozma:** `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, koşullu `pip` kontrolü, `localize_offline_model_config(...)`, `wslib.download_file(...)` fallback'i, `wslib.upload_file(...)` sonuç yedeklemesi ve `PreTrainedModel.get_extended_attention_mask` yamasını koru.
 - **FP16 yasağı:** `google/embeddinggemma-2` dahil hiçbir model yüklemesinde `torch.float16` kullanma; her zaman `torch.bfloat16` (destekleniyorsa) veya `torch.float32` seç.
-- **İstatistiksel dürüstlük kuralı:** Bir model yalnızca Holm düzeltmeli eşleştirilmiş testte (`p < 0,05`) diğer tüm modellerden anlamlı biçimde üstünse "tek başına lider" olarak adlandırılabilir; aksi durumda "istatistiksel olarak eşdeğer üst grup (`Grup A`)" dili kullanılmalıdır.
+- **İstatistiksel dürüstlük ve yönetici dostu rapor dili kuralı:** Arka planda Holm-Bonferroni düzeltmeli eşleştirilmiş permütasyon testi (`p < 0,05`) korunur; bir model yalnızca diğer tüm modellerden anlamlı biçimde üstünse "tek başına lider" olarak adlandırılır, aksi durumda "istatistiksel olarak eşdeğer başarı grubu (`Grup A`)" dili kullanılır. Üretilen `yonetici_ozeti.html` ve `yonetici_ozeti.md` raporlarında ise `McNemar`, `Holm`, `permütasyon`, `Dirichlet`, `Spearman`, `Jaccard`, `anizotropi` gibi nadir teknik terimler kullanılmaz; `%95 Güven Aralığı`, `p-Değeri (p < 0,05)`, `ROC-AUC (Ayırt Etme Gücü)`, `Sıralama Korelasyonu` ve `Medyan / P95` gibi sade ve açıklanmış yönetici dili korunur.
 - **Sıralı bellek temizliği ve dizin ayrımı:** Modeller sırayla yüklenip `cleanup_model(...)` ile temizlenmeli; tarihsel `results/`, `results_v2/`, `results_v2_wx/` dizinlerinin üzerine yazılmamalıdır.
 - **Git hijyeni:** Büyük model ağırlıklarını (`models/`, `model_zips/`, `cache_v3/`, `*.safetensors`, `*.bin`, `*.zip`) ve gizli anahtarları asla commit etme.
