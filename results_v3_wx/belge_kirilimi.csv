@@ -1,0 +1,6 @@
+﻿Sistem,Key,"fiue Soruları (Sadece fiue, 55 ch) Test MRR@10","fiue Soruları (Birleşik fiue+sut, 1262 ch) Test MRR@10",Ölçek Kaybı (ΔMRR@10),SUT Soruları (Birleşik fiue+sut) Test MRR@10
+Multilingual-E5-Large,e5-large,0.7678,0.6757,-0.092,0.8886
+EmbeddingGemma-2 (Text),embeddinggemma-2,0.7612,0.6056,-0.1556,0.8762
+Nomic-Embed-v2-MoE,nomic-v2,0.8337,0.7157,-0.1181,0.8832
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.8046,0.6507,-0.1539,0.8582
+BM25 (Kelime Temelli),bm25,0.9062,0.8333,-0.0729,0.8509

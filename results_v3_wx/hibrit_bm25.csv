@@ -1,0 +1,5 @@
+﻿Model,Key,Dense Test MRR@10,BM25 Test MRR@10,Hibrit (RRF) Test MRR@10,Hibrit Kazanç (vs Dense ΔMRR@10),Dense Hit@5 (%),Hibrit Hit@5 (%),Dense Kural MRR@10,Hibrit Kural MRR@10,Dense Günlük TR MRR@10,Hibrit Günlük TR MRR@10
+Multilingual-E5-Large,e5-large,0.848,0.8476,0.8877,0.0396,92.1,94.4,0.9036,0.9365,0.6882,0.7504
+EmbeddingGemma-2 (Text),embeddinggemma-2,0.8247,0.8476,0.8863,0.0616,91.3,95.2,0.8371,0.9464,0.6786,0.7641
+Nomic-Embed-v2-MoE,nomic-v2,0.8513,0.8476,0.9027,0.0514,92.1,95.2,0.9444,0.9643,0.6577,0.7755
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.8187,0.8476,0.8845,0.0658,92.9,95.2,0.8571,0.9484,0.6981,0.7567

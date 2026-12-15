@@ -1,0 +1,5 @@
+﻿Model,Key,Parametre,Vektör Boyutu,Dtype,Sabit Test Chunk,Sabit Batch,Toplu Hız (chunk/sn),Toplu Hız (token/sn),Tek Sorgu Medyan (ms),Tek Sorgu P95 (ms),"Yükleme Süresi (sn, bilgi)",GPU Bellek (MB),GPU Bellek Tipi,Process RAM (MB),1M Chunk FP32 (GB),1M Chunk FP16 (GB),1M Chunk int8 (GB)
+Multilingual-E5-Large,e5-large,560M,1024,bfloat16,512,16,179.4,46773.0,12.8,19.2,3.15,1264.4,CUDA Peak,2408.8,3.81,1.91,0.95
+EmbeddingGemma-2 (Text),embeddinggemma-2,270M (text),768,bfloat16,512,16,83.5,25523.0,33.6,45.6,2.86,2788.3,CUDA Peak,2772.2,2.86,1.43,0.72
+Nomic-Embed-v2-MoE,nomic-v2,475M (305M aktif),768,bfloat16,512,16,46.9,12318.0,26.7,31.2,5.23,2626.2,CUDA Peak,3001.0,2.86,1.43,0.72
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,1.3B (Türkçe),2048,bfloat16,512,16,88.3,18618.0,12.6,15.3,1.17,4659.1,CUDA Peak,2788.1,7.63,3.81,1.91

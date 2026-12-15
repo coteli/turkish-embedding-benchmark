@@ -1,0 +1,31 @@
+﻿Model,Key,Profil,Profil Etiketi,Prompt ID,Prompt Etiketi,Chunk (fiue+sut),Ort. Token,Maks. Token,Kırpılan Chunk,Kırpılan Oran (%),Dev MRR@10,Dev Hit@1 (%),Dev Hit@5 (%),Dev Recall@20 (%)
+Multilingual-E5-Large,e5-large,P1_Madde_Bazli,80w / 15w (İnce Madde),e5_query,Resmî Önek (query:),2447,156.3,285,0,0.0,0.834,74.1,94.4,96.3
+Multilingual-E5-Large,e5-large,P2_Kisa,120w / 20w (Kısa),e5_query,Resmî Önek (query:),1632,209.9,371,0,0.0,0.8431,75.9,94.4,97.2
+Multilingual-E5-Large,e5-large,P3_Standart,160w / 30w (Standart),e5_query,Resmî Önek (query:),1262,261.9,442,0,0.0,0.892,81.5,98.1,97.2
+Multilingual-E5-Large,e5-large,P4_Orta_Uzun,240w / 45w (Orta-Uzun),e5_query,Resmî Önek (query:),895,343.7,684,49,5.47,0.8789,81.5,94.4,98.1
+Multilingual-E5-Large,e5-large,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),e5_query,Resmî Önek (query:),647,445.1,929,269,41.58,0.911,87.0,96.3,98.1
+EmbeddingGemma-2 (Text),embeddinggemma-2,P1_Madde_Bazli,80w / 15w (İnce Madde),gemma_search,Resmî SearchQuery,2447,185.4,376,0,0.0,0.7546,63.0,92.6,92.6
+EmbeddingGemma-2 (Text),embeddinggemma-2,P1_Madde_Bazli,80w / 15w (İnce Madde),gemma_qa,Resmî QuestionAnswering,2447,185.4,376,0,0.0,0.7593,64.8,92.6,92.6
+EmbeddingGemma-2 (Text),embeddinggemma-2,P2_Kisa,120w / 20w (Kısa),gemma_search,Resmî SearchQuery,1632,246.7,446,0,0.0,0.7666,64.8,92.6,95.4
+EmbeddingGemma-2 (Text),embeddinggemma-2,P2_Kisa,120w / 20w (Kısa),gemma_qa,Resmî QuestionAnswering,1632,246.7,446,0,0.0,0.768,66.7,90.7,95.4
+EmbeddingGemma-2 (Text),embeddinggemma-2,P3_Standart,160w / 30w (Standart),gemma_search,Resmî SearchQuery,1262,306.3,612,0,0.0,0.788,68.5,94.4,95.4
+EmbeddingGemma-2 (Text),embeddinggemma-2,P3_Standart,160w / 30w (Standart),gemma_qa,Resmî QuestionAnswering,1262,306.3,612,0,0.0,0.7835,68.5,90.7,95.4
+EmbeddingGemma-2 (Text),embeddinggemma-2,P4_Orta_Uzun,240w / 45w (Orta-Uzun),gemma_search,Resmî SearchQuery,895,399.9,764,0,0.0,0.8302,75.9,90.7,96.3
+EmbeddingGemma-2 (Text),embeddinggemma-2,P4_Orta_Uzun,240w / 45w (Orta-Uzun),gemma_qa,Resmî QuestionAnswering,895,399.9,764,0,0.0,0.8293,75.9,94.4,96.3
+EmbeddingGemma-2 (Text),embeddinggemma-2,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),gemma_search,Resmî SearchQuery,647,515.4,1224,0,0.0,0.8435,77.8,92.6,94.4
+EmbeddingGemma-2 (Text),embeddinggemma-2,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),gemma_qa,Resmî QuestionAnswering,647,515.4,1224,0,0.0,0.8205,74.1,88.9,94.4
+Nomic-Embed-v2-MoE,nomic-v2,P1_Madde_Bazli,80w / 15w (İnce Madde),nomic_query,Resmî Önek (search_query:),2447,158.3,287,0,0.0,0.7978,70.4,90.7,92.6
+Nomic-Embed-v2-MoE,nomic-v2,P2_Kisa,120w / 20w (Kısa),nomic_query,Resmî Önek (search_query:),1632,211.9,373,0,0.0,0.8192,74.1,90.7,95.4
+Nomic-Embed-v2-MoE,nomic-v2,P3_Standart,160w / 30w (Standart),nomic_query,Resmî Önek (search_query:),1262,263.9,444,0,0.0,0.8064,70.4,90.7,97.2
+Nomic-Embed-v2-MoE,nomic-v2,P4_Orta_Uzun,240w / 45w (Orta-Uzun),nomic_query,Resmî Önek (search_query:),895,345.7,686,53,5.92,0.8307,77.8,90.7,94.4
+Nomic-Embed-v2-MoE,nomic-v2,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),nomic_query,Resmî Önek (search_query:),647,447.1,931,270,41.73,0.8486,79.6,90.7,96.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P1_Madde_Bazli,80w / 15w (İnce Madde),bilge_default,Resmî Genel Sorgu (prompt_name='query'),2447,127.6,275,0,0.0,0.8638,77.8,94.4,98.1
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P1_Madde_Bazli,80w / 15w (İnce Madde),bilge_law,Resmî Mevzuat Yönergesi,2447,127.6,275,0,0.0,0.8642,79.6,94.4,96.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P2_Kisa,120w / 20w (Kısa),bilge_default,Resmî Genel Sorgu (prompt_name='query'),1632,170.1,344,0,0.0,0.8719,79.6,98.1,98.1
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P2_Kisa,120w / 20w (Kısa),bilge_law,Resmî Mevzuat Yönergesi,1632,170.1,344,0,0.0,0.8571,77.8,98.1,98.1
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P3_Standart,160w / 30w (Standart),bilge_default,Resmî Genel Sorgu (prompt_name='query'),1262,211.3,415,0,0.0,0.8468,75.9,96.3,98.1
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P3_Standart,160w / 30w (Standart),bilge_law,Resmî Mevzuat Yönergesi,1262,211.3,415,0,0.0,0.8627,79.6,98.1,98.1
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P4_Orta_Uzun,240w / 45w (Orta-Uzun),bilge_default,Resmî Genel Sorgu (prompt_name='query'),895,276.4,591,0,0.0,0.8827,83.3,94.4,96.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P4_Orta_Uzun,240w / 45w (Orta-Uzun),bilge_law,Resmî Mevzuat Yönergesi,895,276.4,591,0,0.0,0.8704,81.5,96.3,96.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),bilge_default,Resmî Genel Sorgu (prompt_name='query'),647,357.1,767,0,0.0,0.891,85.2,96.3,96.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,P5_Uzun_Baglam,400w / 75w (Uzun Bağlam),bilge_law,Resmî Mevzuat Yönergesi,647,357.1,767,0,0.0,0.8997,85.2,96.3,96.3

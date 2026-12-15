@@ -1,0 +1,66 @@
+{
+  "benchmark_version": "3.0",
+  "timestamp": "2026-12-15 06:10",
+  "run_mode": "full",
+  "is_watsonx": true,
+  "watsonx_has_mount": true,
+  "git_commit": "offline/unknown",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Linux-5.14.0-570.131.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "torch": "2.6.0",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "device": "cuda",
+    "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+    "gpu_mem_gb": 16.0,
+    "ram_total_gb": 2015.56,
+    "bf16_supported": true
+  },
+  "corpus": {
+    "fiue": {
+      "pages": 16,
+      "active_sections": 32,
+      "total_words": 5778
+    },
+    "sut": {
+      "pages": 258,
+      "raw_entries": 482,
+      "active_sections": 423,
+      "empty_parents": 55,
+      "mulga_sections_skipped": 4,
+      "rg_notes_removed": 1549,
+      "footnote_lines_cut": 169,
+      "total_words": 118368
+    },
+    "combined_pages": 274,
+    "combined_sections": 455,
+    "combined_words": 132327,
+    "common_profile": "P3_Standart",
+    "common_profile_chunks": 1262
+  },
+  "dataset": {
+    "total_queries_active": 200,
+    "dev_answerable": 54,
+    "test_answerable": 126,
+    "unanswerable_total": 20,
+    "sts_pairs": 30,
+    "split_seed": 42,
+    "dev_fraction": 0.3
+  },
+  "models_evaluated": [
+    "e5-large",
+    "embeddinggemma-2",
+    "nomic-v2",
+    "bilge-1b"
+  ],
+  "skipped_models": [],
+  "sole_statistical_leader": false,
+  "top_equivalence_group": [
+    "nomic-v2",
+    "e5-large",
+    "bilge-1b",
+    "embeddinggemma-2"
+  ],
+  "verdict": "Birleşik mevzuat (fiue + sut) test kümesinde (126 cevaplı soru) en yüksek nokta skoru Nomic-Embed-v2-MoE (MRR@10 = 0.851 [%95 CI: 0.797–0.902]) elde etmiş olmakla birlikte, üst gruptaki [Nomic-Embed-v2-MoE, Multilingual-E5-Large, Bilge-Embedding-1B (TÜBİTAK), EmbeddingGemma-2 (Text)] modelleri arasındaki retrieval farkı istatistiksel olarak anlamlı değildir (Holm düzeltmeli permütasyon p ≥ 0,05; Grup A eşdeğerlik kümesi). Bu nedenle nihai model seçimi yalnızca ham MRR farkına değil; uzun bağlam (8K), Türkçe token verimliliği, depolama bütçesi (FP16/int8/MRL) ve sorgu gecikmesi takasına dayandırılmalıdır."
+}

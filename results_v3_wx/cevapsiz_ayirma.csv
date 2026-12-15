@@ -1,0 +1,6 @@
+﻿Sistem,Key,Cevapsız Ayırma ROC-AUC (Test),Cevapsız Ayırma ROC-AUC (Tüm 200 Soru),Dev Seçilen Eşik (τ),Test Cevaplı Kapsama (%),Test Yanlış Cevap Verme Oranı (%),STS ROC-AUC (30 Çift),STS Spearman ρ (30 Çift)
+Multilingual-E5-Large,e5-large,0.9478,0.9681,0.8378,96.8,28.6,0.5733,0.2417
+EmbeddingGemma-2 (Text),embeddinggemma-2,0.9722,0.98,0.7312,96.8,21.4,0.6222,0.3217
+Nomic-Embed-v2-MoE,nomic-v2,0.9303,0.9569,0.5006,92.1,28.6,0.5156,0.1412
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.9563,0.975,0.537,92.9,21.4,0.9289,0.7135
+BM25 (Kelime Temelli),bm25,0.8339,0.8544,20.3456,87.3,71.4,,
