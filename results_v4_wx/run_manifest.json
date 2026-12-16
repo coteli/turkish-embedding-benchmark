@@ -1,0 +1,70 @@
+{
+  "benchmark_version": "3.0",
+  "timestamp": "2026-12-16 07:00",
+  "run_mode": "full",
+  "is_watsonx": true,
+  "watsonx_has_mount": true,
+  "git_commit": "offline/unknown",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Linux-5.14.0-570.131.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "torch": "2.6.0",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "device": "cuda",
+    "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+    "gpu_mem_gb": 16.0,
+    "ram_total_gb": 2015.56,
+    "bf16_supported": true
+  },
+  "corpus": {
+    "fiue": {
+      "pages": 16,
+      "active_sections": 32,
+      "total_words": 5778
+    },
+    "sut": {
+      "pages": 258,
+      "raw_entries": 482,
+      "active_sections": 423,
+      "empty_parents": 55,
+      "mulga_sections_skipped": 4,
+      "rg_notes_removed": 1549,
+      "footnote_lines_cut": 169,
+      "total_words": 118368
+    },
+    "combined_pages": 274,
+    "combined_sections": 455,
+    "combined_words": 132327,
+    "common_profile": "P3_Standart",
+    "common_profile_chunks": 1262
+  },
+  "dataset": {
+    "total_queries_active": 200,
+    "dev_answerable": 54,
+    "test_answerable": 126,
+    "unanswerable_total": 20,
+    "sts_pairs": 30,
+    "split_seed": 42,
+    "dev_fraction": 0.3
+  },
+  "models_evaluated": [
+    "e5-large",
+    "bge-m3",
+    "embeddinggemma-2",
+    "nomic-v2",
+    "bilge-1b",
+    "qwen3-4b"
+  ],
+  "skipped_models": [],
+  "sole_statistical_leader": false,
+  "top_equivalence_group": [
+    "qwen3-4b",
+    "nomic-v2",
+    "e5-large",
+    "bge-m3",
+    "bilge-1b",
+    "embeddinggemma-2"
+  ],
+  "verdict": "Birleşik mevzuat (fiue + sut) test kümesinde (126 cevaplı soru) en yüksek arama skorunu Qwen3-Embedding-4B (MRR@10 = 0.882 [%95 Güven Aralığı: 0.831–0.927]) elde etmiş olmakla birlikte, üst gruptaki [Qwen3-Embedding-4B, Nomic-Embed-v2-MoE, Multilingual-E5-Large, BGE-M3 (BAAI), Bilge-Embedding-1B (TÜBİTAK), EmbeddingGemma-2 (Text)] modelleri arasındaki arama başarımı farkı istatistiksel olarak anlamlı değildir (p ≥ 0,05; küçük puan farkları örneklem yanılma payı içinde kaldığından tümü Grup A başarı kümesindedir). Bu nedenle nihai model seçimi yalnızca küçük MRR puan farkına değil; uzun metin kapasitesi (8K–32K), Türkçe token verimliliği, vektör depolama maliyeti ve sorgu yanıt hızı dengesine dayandırılmalıdır."
+}

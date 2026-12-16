@@ -1,0 +1,7 @@
+﻿Model,Key,Etkin Max Token,fiue.pdf Token,sut.pdf Token,Birleşik Toplam Token,fiue Token/Kelime,Birleşik Token/Kelime
+Multilingual-E5-Large,e5-large,512,12678,238026,250704,2.165,1.895
+BGE-M3 (BAAI),bge-m3,8192,12678,238026,250704,2.165,1.895
+EmbeddingGemma-2 (Text),embeddinggemma-2,8192,16194,290873,307067,2.766,2.321
+Nomic-Embed-v2-MoE,nomic-v2,512,12678,238026,250704,2.165,1.895
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,8192,10765,205631,216396,1.839,1.635
+Qwen3-Embedding-4B,qwen3-4b,32768,18312,342871,361183,3.128,2.729

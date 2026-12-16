@@ -1,0 +1,8 @@
+﻿Sistem,Key,Cevapsız Ayırma ROC-AUC (Test),Cevapsız Ayırma ROC-AUC (Tüm 200 Soru),Benzerlik Karar Eşiği,Test Cevaplı Kapsama (%),Test Yanlış Cevap Verme Oranı (%),Anlam Ayrımı ROC-AUC (30 Çift),Uzman Puanı Sıralama Korelasyonu (30 Çift)
+Multilingual-E5-Large,e5-large,0.9478,0.9681,0.8378,96.8,28.6,0.5733,0.2417
+BGE-M3 (BAAI),bge-m3,0.941,0.9592,0.5872,88.1,21.4,0.6311,0.3079
+EmbeddingGemma-2 (Text),embeddinggemma-2,0.9722,0.98,0.7312,96.8,21.4,0.6222,0.3217
+Nomic-Embed-v2-MoE,nomic-v2,0.9303,0.9569,0.5006,92.1,28.6,0.5156,0.1412
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.9563,0.975,0.537,92.9,21.4,0.9289,0.7135
+Qwen3-Embedding-4B,qwen3-4b,0.9802,0.9861,0.5432,99.2,57.1,0.7733,0.5513
+BM25 (Kelime Temelli),bm25,0.8339,0.8544,20.3456,87.3,71.4,,
