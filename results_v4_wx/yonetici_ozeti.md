@@ -1,4 +1,4 @@
-# Türkçe Embedding Modelleri Benchmark v3 — Yönetici Özet Raporu
+# Türkçe Embedding Modelleri Benchmark v4 — Yönetici Özet Raporu
 
 - **Tarih:** 2026-12-16 07:00 | **Mod:** `full` | **Git Commit:** `offline/unknown`
 - **Ortam & Donanım:** watsonx.ai (`CUDA` — NVIDIA H200 MIG 1g.18gb)

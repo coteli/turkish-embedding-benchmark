@@ -1,6 +1,6 @@
-# Türkçe Embedding Benchmark v3 — Kurulum ve Çalıştırma Rehberi (MacBook M2 & watsonx.ai)
+# Türkçe Embedding Benchmark v4 — Kurulum ve Çalıştırma Rehberi (MacBook M2 & watsonx.ai)
 
-Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)** ile **SGK Sağlık Uygulama Tebliği (`sut.pdf`, 258 sayfa)** birleşik mevzuat korpusu (toplam **274 sayfa, 455 bölüm/madde**) üzerinde 6 embedding modelini ve **BM25 / Hibrit (RRF)** aramayı tek bir taşınabilir notebook (**`turkish_embedding_benchmark_v3.ipynb`**) içinde karşılaştırır:
+Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)** ile **SGK Sağlık Uygulama Tebliği (`sut.pdf`, 258 sayfa)** birleşik mevzuat korpusu (toplam **274 sayfa, 455 bölüm/madde**) üzerinde 6 embedding modelini ve **BM25 / Hibrit (RRF)** aramayı tek bir taşınabilir notebook (**`turkish_embedding_benchmark_v4.ipynb`**) içinde karşılaştırır:
 
 | Model Anahtarı | Hugging Face ID | Parametre | Doğal Boyut (MRL) | Max Token | Özel Not |
 |---|---|---:|---:|---:|---|
@@ -17,7 +17,7 @@ Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)**
 
 ## 1. Tek Dosyalık Mimari ve Gereken Girdiler
 
-`turkish_embedding_benchmark_v3.ipynb` dışarıdan hiçbir yardımcı Python betiğine veya harici JSON soru dosyasına ihtiyaç duymaz (200 soruluk `dev/test` veri seti, 30 dereceli STS çifti ve 8 Türkçe tokenizer vitrin cümlesi doğrudan notebook içine gömülüdür).
+`turkish_embedding_benchmark_v4.ipynb` dışarıdan hiçbir yardımcı Python betiğine veya harici JSON soru dosyasına ihtiyaç duymaz (200 soruluk `dev/test` veri seti, 30 dereceli STS çifti ve 8 Türkçe tokenizer vitrin cümlesi doğrudan notebook içine gömülüdür).
 
 Çalışma zamanında gereken dosyalar yalnızca şunlardır:
 1. `fiue.pdf`
@@ -28,7 +28,7 @@ Bu çalışma, **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`, 16 sayfa)**
 
 ## 2. watsonx.ai On-Premise Runtime (`1g.18gb` MIG GPU)
 
-Notebook modelleri **sıralı** olarak yükler; her model bitiminde GPU VRAM / sistem RAM'i ve `/tmp/models_benchmark_v3/<model>` klasörünü otomatik temizler.
+Notebook modelleri **sıralı** olarak yükler; her model bitiminde GPU VRAM / sistem RAM'i ve `/tmp/models_benchmark_v4/<model>` klasörünü otomatik temizler.
 
 | Kaynak | Minimum Güvenli | Önerilen (İdeal) | Gerekçe |
 |---|---|---|---|
@@ -61,10 +61,10 @@ psutil
 7. `fiue.pdf`
 8. `sut.pdf`
 
-Ardından `turkish_embedding_benchmark_v3.ipynb` dosyasını projeye aktarın ve **hiçbir parametreyi değiştirmeden** çalıştırın:
+Ardından `turkish_embedding_benchmark_v4.ipynb` dosyasını projeye aktarın ve **hiçbir parametreyi değiştirmeden** çalıştırın:
 - Notebook `ibm_watson_studio_lib` ortamını otomatik algılar (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
 - Hem Project Mount (`wslib.mount`) hem Data Asset indirme (`wslib.download_file`) modlarını destekler.
-- Tüm çıktıları `results_v3_wx/` klasörüne yazar ve çalışma sonunda kendi kendine yeten **`yonetici_ozeti.html`** (tüm grafikler base64 gömülü, tek dosya olarak indirilip her tarayıcıda açılabilir) ile **`results_v3_wx_bundle.zip`** arşivini proje Data Asset'i olarak kaydeder.
+- Tüm çıktıları `results_v4_wx/` klasörüne yazar ve çalışma sonunda kendi kendine yeten **`yonetici_ozeti.html`** (tüm grafikler base64 gömülü, tek dosya olarak indirilip her tarayıcıda açılabilir) ile **`results_v4_wx_bundle.zip`** arşivini proje Data Asset'i olarak kaydeder.
 
 ---
 
@@ -74,7 +74,7 @@ Ardından `turkish_embedding_benchmark_v3.ipynb` dosyasını projeye aktarın ve
 cd /Users/avsarcoteli/Documents/embedding
 source .venv/bin/activate
 
-jupyter lab turkish_embedding_benchmark_v3.ipynb
+jupyter lab turkish_embedding_benchmark_v4.ipynb
 ```
 - Hızlı duman testi (~5 dk) için Hücre 1'de `RUN_MODE = "quick"` seçilebilir; tam koşu için varsayılan `RUN_MODE = "full"` kullanılır.
-- Yerel tam koşu çıktıları `results_v3/` klasörüne kaydedilir (`yonetici_ozeti.html`, `yonetici_ozeti.md`, 11 PNG grafik, 14 CSV tablosu ve `run_manifest.json`).
+- Yerel tam koşu çıktıları `results_v4/` klasörüne kaydedilir (`yonetici_ozeti.html`, `yonetici_ozeti.md`, 12 PNG grafik, 16 CSV tablosu (`reranker_uretim_siralamasi.csv`, `reranker_aday_havuzu_top20.csv` dahil) ve `run_manifest.json`).

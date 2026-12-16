@@ -21,6 +21,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 cache_v3/
+cache_v4/
+results_v4_quick/
+results_v4_wx_quick/
 results_v3_quick/
 results_v3_wx_quick/
 

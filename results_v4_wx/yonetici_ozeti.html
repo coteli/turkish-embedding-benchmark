@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Türkçe Embedding Benchmark v3 — Yönetici Özet Raporu</title>
+<title>Türkçe Embedding Benchmark v4 — Yönetici Özet Raporu</title>
 <style>
   :root {
     --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
@@ -73,13 +73,13 @@
     <a href="#sec-tokenizer">13. Türkçe Tokenizer Vitrini</a>
     <a href="#sec-mimari">14. Önerilen Kurumsal Mimari</a>
     <a href="#sec-metodoloji">15. Metodoloji ve Sınırlılıklar</a>
-    <a href="#sec-v2v3">16. v2 → v3 Değişim Özeti</a>
+    <a href="#sec-v2v4">16. v2 → v4 Değişim Özeti</a>
     <a href="#sec-sozluk">17. Yönetici Gösterge Sözlüğü</a>
     <a href="#sec-ekler">18. Ek Tablolar</a>
   </nav>
 
   <main>
-    <h1>Türkçe Embedding Modelleri Benchmark v3 — Yönetici Özet Raporu</h1>
+    <h1>Türkçe Embedding Modelleri Benchmark v4 — Yönetici Özet Raporu</h1>
     <div class="meta-bar">
       <strong>Tarih:</strong> 2026-12-16 07:00 &nbsp;|&nbsp;
       <strong>Mod:</strong> full &nbsp;|&nbsp;
@@ -1540,10 +1540,10 @@
       <li><strong>Donanım Notu:</strong> Arama kalitesi puanları çalıştırılan donanımdan bağımsızdır; ancak saniyedeki parça hızı (<code>chunk/sn</code>) ve sorgu gecikmesi (<code>ms</code>) değerleri testin koşulduğu sunucu donanımını (kurum içi IBM watsonx.ai NVIDIA H200 MIG GPU) yansıtır.</li>
     </ul>
 
-    <h2 id="sec-v2v3">16. Önceki Sürümden (v2 → v3) Temel İyileştirmeler</h2>
+    <h2 id="sec-v2v4">16. Önceki Sürümden (v2 → v4) Temel İyileştirmeler</h2>
     <ul style="font-size:0.88rem;color:#334155;">
-      <li><strong>Adil Puanlama (Ölçek Farkı Yanılsamasının Giderilmesi):</strong> v2 puan kartındaki büyük puan farkının önemli bölümü her modelin farklı bir taban benzerlik puanı aralığı kullanmasından kaynaklanıyordu. v3'te ana kalite skoru yalnızca arama isabetinden hesaplanır; cümle benzerliği ise tüm modellere eşit davranan <code>ROC-AUC</code> ve <code>Sıralama Korelasyonu</code> ile 30 çiftte ayrı raporlanır.</li>
-      <li><strong>Bağımsız Test Kümesi ve Eşit Yönerge Hakkı:</strong> v2'de ayar seçimi aynı 36 soruda yapılıyordu; v3'te ayar seçimi <code>dev</code> kümesine ayrılmış ve tüm modellere resmî model kartı yönergeleri eşit biçimde tanımlanmıştır.</li>
+      <li><strong>Adil Puanlama (Ölçek Farkı Yanılsamasının Giderilmesi):</strong> v2 puan kartındaki büyük puan farkının önemli bölümü her modelin farklı bir taban benzerlik puanı aralığı kullanmasından kaynaklanıyordu. v4'te ana kalite skoru yalnızca arama isabetinden hesaplanır; cümle benzerliği ise tüm modellere eşit davranan <code>ROC-AUC</code> ve <code>Sıralama Korelasyonu</code> ile 30 çiftte ayrı raporlanır.</li>
+      <li><strong>Bağımsız Test Kümesi ve Eşit Yönerge Hakkı:</strong> v2'de ayar seçimi aynı 36 soruda yapılıyordu; v4'te ayar seçimi <code>dev</code> kümesine ayrılmış ve tüm modellere resmî model kartı yönergeleri eşit biçimde tanımlanmıştır.</li>
       <li><strong>Gerçekçi Mevzuat Ölçeği ve Genişletilmiş Model Havuzu:</strong> 16 sayfalık tek belge yerine 274 sayfalık birleşik <code>fiue + sut</code> korpusuna geçilmiş; değerlendirmeye <code>Qwen3-Embedding-4B</code>, <code>BGE-M3</code> ve <code>BM25 / Hibrit</code> karşılaştırmaları eklenmiştir.</li>
     </ul>
 

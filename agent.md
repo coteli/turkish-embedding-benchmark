@@ -1,6 +1,6 @@
-# AGENT.md — Türkçe Embedding Modelleri Benchmark Projesi v3 (SGK / watsonx.ai)
+# AGENT.md — Türkçe Embedding Modelleri Benchmark Projesi v4 (SGK / watsonx.ai)
 
-Bu dosya, bu depoyu devralacak yapay zekâ ajanları ve mühendisler için projenin amacını, tek dosyalık **`v3`** mimarisini, birleşik mevzuat veri setini (`fiue.pdf` + `sut.pdf`), kurumsal **on-premise watsonx.ai** uyarlamalarını, tarihsel `v2` bulgularının istatistiksel yeniden değerlendirmesini ve çalışma kurallarını tek merkezde özetler.
+Bu dosya, bu depoyu devralacak yapay zekâ ajanları ve mühendisler için projenin amacını, tek dosyalık **`v4`** (Reranker odaklı) mimarisini, birleşik mevzuat veri setini (`fiue.pdf` + `sut.pdf`), kurumsal **on-premise watsonx.ai** uyarlamalarını, tarihsel `v2` bulgularının istatistiksel yeniden değerlendirmesini ve çalışma kurallarını tek merkezde özetler.
 
 ---
 
@@ -13,7 +13,7 @@ Bu proje, **Sosyal Güvenlik Kurumu (SGK)** kurumsal RAG ve anlamsal arama senar
 - **Birleşik Türkçe mevzuat korpusu (274 sayfa, 455 bölüm/madde, ~124 bin kelime):**
   1. **SGK Fatura İnceleme Usul ve Esasları (`fiue.pdf`)** — 16 sayfa, 32 bölüm, ~5.800 kelime.
   2. **SGK Sağlık Uygulama Tebliği (`sut.pdf`)** — 258 sayfa, 423 aktif madde (Resmî Gazete değişiklik notları, mülga hükümler ve son yürürlük dipnot bloğu temizlenmiş), ~118.400 kelime.
-- **Tek dosyalık mimari:** Tüm ayrıştırıcılar, 200 soruluk gömülü veri seti, saf-`numpy` BM25/hibrit motoru, istatistiksel testler ve base64 grafik gömülü HTML rapor üreticisi tek bir taşınabilir notebook olan **`turkish_embedding_benchmark_v3.ipynb`** içinde yer alır.
+- **Tek dosyalık mimari:** Tüm ayrıştırıcılar, 200 soruluk gömülü veri seti, saf-`numpy` BM25/hibrit motoru, istatistiksel testler ve base64 grafik gömülü HTML rapor üreticisi tek bir taşınabilir notebook olan **`turkish_embedding_benchmark_v4.ipynb`** içinde yer alır.
 - **GitHub Deposu:** `https://github.com/coteli/turkish-embedding-benchmark`
 
 ---
@@ -39,24 +39,36 @@ Bu proje, **Sosyal Güvenlik Kurumu (SGK)** kurumsal RAG ve anlamsal arama senar
 .
 ├── agent.md                                # Bu proje ve ajan rehberi
 ├── README_WATSONX.md                       # MacBook M2 ve air-gapped watsonx.ai çalıştırma kılavuzu
-├── .gitignore                              # models/, model_zips/, .venv/, cache_v3/ ve ağırlıklar hariç
+├── .gitignore                              # models/, model_zips/, .venv/, cache_v4/ ve ağırlıklar hariç
 ├── fiue.pdf                                # SGK Fatura İnceleme Usul ve Esasları (16 sayfa, 32 bölüm)
 ├── sut.pdf                                 # SGK Sağlık Uygulama Tebliği (258 sayfa, 423 aktif madde)
-├── turkish_embedding_benchmark_v3.ipynb    # ANA TEK DOSYALIK BENCHMARK (200 gömülü soru, BM25/RRF, CI/Holm, HTML rapor)
+├── turkish_embedding_benchmark_v4.ipynb    # ANA TEK DOSYALIK BENCHMARK (200 gömülü soru, BM25/RRF, CI/Holm, HTML rapor)
 ├── bilge_değerlendirme.docx                # Önceki yönetici değerlendirme Word dokümanı
 ├── results/                                # Tarihsel v1 yerel MacBook M2 sonuçları (korunur)
 ├── results_v2/                             # Tarihsel v2 yerel MacBook M2 sonuçları (korunur)
 ├── results_v2_wx/                          # Tarihsel v2 kurum watsonx.ai (H200 MIG 1g.18gb) sonuçları (korunur)
-├── results_v3/                             # v3 yerel çalıştırma çıktıları (otomatik oluşur)
-└── results_v3_wx/                          # v3 kurum watsonx.ai çalıştırma çıktıları (otomatik oluşur + Data Asset yüklenir)
+├── results_v3_wx/                          # Tarihsel v3 watsonx.ai çıktıları (4 model, MRR odaklı; korunur)
+├── results_v4/                             # v4 yerel çalıştırma çıktıları (otomatik oluşur)
+└── results_v4_wx/                          # v4 kurum watsonx.ai çıktıları (otomatik oluşur + Data Asset yüklenir)
 ```
 
 > **Git dışında tutulan (`.gitignore`) yerel dizinler:**
-> `models/` (~11,9 GB açılmış model klasörleri), `model_zips/` (~12,7 GB watsonx.ai ZIP paketleri), `.venv/` (Python 3.12 sanal ortamı), `cache_v3/` (yerel vektör önbelleği). Bu klasörleri **asla** Git'e eklemeyin.
+> `models/` (~11,9 GB açılmış model klasörleri), `model_zips/` (~12,7 GB watsonx.ai ZIP paketleri), `.venv/` (Python 3.12 sanal ortamı), `cache_v4/` (yerel vektör önbelleği). Bu klasörleri **asla** Git'e eklemeyin.
 
 ---
 
-## 4. Benchmark v3 Metodolojisi (v2 Eksikliklerinin Giderilmesi)
+## 4. Benchmark v4 Reranker Odaklı Mimari (v3 Üzerine)
+
+Canlı mimari `Embedding + BM25 Hibrit (Top-20) → Cross-Encoder Reranker → LLM` olduğundan embedding modeli **doğru maddeyi #1'e koymaya değil, Reranker penceresine (Top-20) eksiksiz sokmaya** göre sıralanır.
+
+- **Reranker Aday Skoru (100):** `%35 Hibrit Recall@20 + %25 Saf Embedding Recall@20 + %20 Hibrit Recall@10 + %20 Hibrit MRR@10` (`STAGE1_QUALITY_WEIGHTS`). Sorgu yönergesi, chunk profili ve BM25 varyantı **yalnızca dev** kümesinde bu ölçüte göre seçilir.
+- **Üretim Uygunluk Sıralaması (#1→#6):** Kalite (%55) + sorgu hızı (%15) + uzun bağlam kırpılmaması & Türkçe token verimliliği (%15) + depolama/VRAM ekonomisi (%15) (`PROD_RANKING_WEIGHTS`). Grup A (istatistiksel eşdeğer) modelleri net sıraya dizer; ilk 2 model Reranker finalisti olarak `run_manifest.json` → `recommended_stage2_reranker_finalists` alanına yazılır.
+- **Reranker penceresi analizi:** Top-5/10/20/50 Recall, Reranker'a ulaşamayan kayıp soru adedi ve BM25 eksiklerini kurtarma oranı raporlanır.
+- **2. aşama girdisi:** `reranker_aday_havuzu_top20.csv` (her sistem × 200 soru için Hibrit/Dense Top-20 chunk ID'leri) Reranker benchmark'ına doğrudan girdi olur.
+- **Kuantizasyon kriteri:** Depolama şemaları MRR yerine **Recall@20 kaybı ≤ 1 puan** şartıyla seçilir (Reranker tavanını korumak için).
+- **Not:** Reranker modellerinin kendisi (`BAAI/bge-reranker-v2-m3`, `Qwen3-Reranker`) v4 notebook'unda değerlendirilmez; ayrı bir 2. aşama çalışmasıdır.
+
+## 4.0. Benchmark v3 Metodolojisi (v4'ün Tabanı; v2 Eksikliklerinin Giderilmesi)
 
 ### 4.1. Birleşik Mevzuat Korpusu ve 200 Soruluk Gömülü Veri Seti
 - **274 sayfalık gerçekçi korpus (`fiue.pdf` + `sut.pdf`):** `P3_Standart (160w/30w)` profilinde **1.262 chunk** (`55 fiue + 1.207 sut`), `P1_Madde_Bazli (80w/15w)` profilinde **2.446 chunk** üretir; `v2`'deki 55 chunk'lık tavan etkisi (*Hit@5 saturation*) ortadan kaldırılır.
@@ -97,23 +109,23 @@ cd /Users/avsarcoteli/Documents/embedding
 source .venv/bin/activate
 
 # Etkileşimli çalıştırma:
-jupyter lab turkish_embedding_benchmark_v3.ipynb
+jupyter lab turkish_embedding_benchmark_v4.ipynb
 
 # Başsız (headless) tam çalıştırma:
 .venv/bin/python -c "
 import nbformat
 from nbclient import NotebookClient
-nb = nbformat.read('turkish_embedding_benchmark_v3.ipynb', as_version=4)
+nb = nbformat.read('turkish_embedding_benchmark_v4.ipynb', as_version=4)
 NotebookClient(nb, timeout=14400, kernel_name='python3', resources={'metadata': {'path': '.'}}).execute()
-nbformat.write(nb, 'turkish_embedding_benchmark_v3.ipynb')
+nbformat.write(nb, 'turkish_embedding_benchmark_v4.ipynb')
 "
 ```
-- **watsonx.ai üzerinde çalıştırma:** Projeye Data Asset olarak 6 model `.zip` paketi + `fiue.pdf` + `sut.pdf` yüklenir ve `turkish_embedding_benchmark_v3.ipynb` **hiçbir kod değişikliği yapılmadan** çalıştırılır. Notebook ortamı otomatik algılar, çıktıları `results_v3_wx/` dizinine yazar ve `yonetici_ozeti.html` ile `results_v3_wx_bundle.zip` arşivini proje Data Asset'i olarak kaydeder.
+- **watsonx.ai üzerinde çalıştırma:** Projeye Data Asset olarak 6 model `.zip` paketi + `fiue.pdf` + `sut.pdf` yüklenir ve `turkish_embedding_benchmark_v4.ipynb` **hiçbir kod değişikliği yapılmadan** çalıştırılır. Notebook ortamı otomatik algılar, çıktıları `results_v4_wx/` dizinine yazar ve `yonetici_ozeti.html` ile `results_v4_wx_bundle.zip` arşivini proje Data Asset'i olarak kaydeder.
 
 ### 6.2. Gelecek Ajanlar İçin Zorunlu Kurallar
-- **Tek dosya kuralını koru:** Harici yardımcı `.py` betikleri veya harici soru `.json` dosyaları ekleme; tüm akış `turkish_embedding_benchmark_v3.ipynb` içinde kendi kendine yeten biçimde kalmalıdır.
+- **Tek dosya kuralını koru:** Harici yardımcı `.py` betikleri veya harici soru `.json` dosyaları ekleme; tüm akış `turkish_embedding_benchmark_v4.ipynb` içinde kendi kendine yeten biçimde kalmalıdır.
 - **Air-gapped uyumluluğunu bozma:** `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, koşullu `pip` kontrolü, `localize_offline_model_config(...)`, `wslib.download_file(...)` fallback'i, `wslib.upload_file(...)` sonuç yedeklemesi ve `PreTrainedModel.get_extended_attention_mask` yamasını koru.
 - **FP16 yasağı:** `google/embeddinggemma-2` dahil hiçbir model yüklemesinde `torch.float16` kullanma; her zaman `torch.bfloat16` (destekleniyorsa) veya `torch.float32` seç.
 - **İstatistiksel dürüstlük ve yönetici dostu rapor dili kuralı:** Arka planda Holm-Bonferroni düzeltmeli eşleştirilmiş permütasyon testi (`p < 0,05`) korunur; bir model yalnızca diğer tüm modellerden anlamlı biçimde üstünse "tek başına lider" olarak adlandırılır, aksi durumda "istatistiksel olarak eşdeğer başarı grubu (`Grup A`)" dili kullanılır. Üretilen `yonetici_ozeti.html` ve `yonetici_ozeti.md` raporlarında ise `McNemar`, `Holm`, `permütasyon`, `Dirichlet`, `Spearman`, `Jaccard`, `anizotropi` gibi nadir teknik terimler kullanılmaz; `%95 Güven Aralığı`, `p-Değeri (p < 0,05)`, `ROC-AUC (Ayırt Etme Gücü)`, `Sıralama Korelasyonu` ve `Medyan / P95` gibi sade ve açıklanmış yönetici dili korunur.
 - **Sıralı bellek temizliği ve dizin ayrımı:** Modeller sırayla yüklenip `cleanup_model(...)` ile temizlenmeli; tarihsel `results/`, `results_v2/`, `results_v2_wx/` dizinlerinin üzerine yazılmamalıdır.
-- **Git hijyeni:** Büyük model ağırlıklarını (`models/`, `model_zips/`, `cache_v3/`, `*.safetensors`, `*.bin`, `*.zip`) ve gizli anahtarları asla commit etme.
+- **Git hijyeni:** Büyük model ağırlıklarını (`models/`, `model_zips/`, `cache_v4/`, `*.safetensors`, `*.bin`, `*.zip`) ve gizli anahtarları asla commit etme.
