@@ -42,7 +42,8 @@ Bu proje, **Sosyal Güvenlik Kurumu (SGK)** kurumsal RAG ve anlamsal arama senar
 ├── .gitignore                              # models/, model_zips/, .venv/, cache_v4/ ve ağırlıklar hariç
 ├── fiue.pdf                                # SGK Fatura İnceleme Usul ve Esasları (16 sayfa, 32 bölüm)
 ├── sut.pdf                                 # SGK Sağlık Uygulama Tebliği (258 sayfa, 423 aktif madde)
-├── turkish_embedding_benchmark_v4.ipynb    # ANA TEK DOSYALIK BENCHMARK (200 gömülü soru, BM25/RRF, CI/Holm, HTML rapor)
+├── turkish_embedding_benchmark_v4.ipynb    # 1. AŞAMA EMBEDDING BENCHMARK (6 model, 200 soru, BM25/RRF, CI/Holm, HTML rapor)
+├── turkish_reranker_benchmark_v1.ipynb     # 2. AŞAMA RERANKER BENCHMARK (Yerli Bilge-1B + BM25 üzerinde BGE-v2-m3, Qwen3-0.6B, Qwen3-4B)
 ├── bilge_değerlendirme.docx                # Önceki yönetici değerlendirme Word dokümanı
 ├── results/                                # Tarihsel v1 yerel MacBook M2 sonuçları (korunur)
 ├── results_v2/                             # Tarihsel v2 yerel MacBook M2 sonuçları (korunur)

@@ -78,3 +78,24 @@ jupyter lab turkish_embedding_benchmark_v4.ipynb
 ```
 - Hızlı duman testi (~5 dk) için Hücre 1'de `RUN_MODE = "quick"` seçilebilir; tam koşu için varsayılan `RUN_MODE = "full"` kullanılır.
 - Yerel tam koşu çıktıları `results_v4/` klasörüne kaydedilir (`yonetici_ozeti.html`, `yonetici_ozeti.md`, 12 PNG grafik, 16 CSV tablosu (`reranker_uretim_siralamasi.csv`, `reranker_aday_havuzu_top20.csv` dahil) ve `run_manifest.json`).
+
+---
+
+## 4. 2. Aşama Reranker Benchmark v1 (`turkish_reranker_benchmark_v1.ipynb`)
+
+Yerli **`Bilge-Embedding-1B (TÜBİTAK) + Okapi BM25 (Hibrit RRF)`** 1. aşama aday üreticisi üzerinde 3 açık kaynak çok dilli Reranker modelini (**`BAAI/bge-reranker-v2-m3`**, **`Qwen/Qwen3-Reranker-0.6B`**, **`Qwen/Qwen3-Reranker-4B`**) karşılaştırır.
+
+### Hedef Donanım (`1× MIG 1g.18gb + 4 vCPU + 32 GB RAM`) Optimizasyonları
+- **4 vCPU Thread Kilidi:** Konteyner `cgroup` CPU kotasını algılar; `TOKENIZERS_PARALLELISM=false`, `OMP/MKL/RAYON_NUM_THREADS=4` ve `torch.set_num_threads(4)` ile 128+ fiziksel sunucu çekirdeğinden kaynaklanan CFS kilitlenmesini engeller.
+- **32 GB RAM Koruması:** `/tmp` RAM tabanlı (`tmpfs`) ise model ZIP'lerini otomatik disk tabanlı çalışma klasörüne açar; `low_cpu_mem_usage=True` + model bitiminde `libc.malloc_trim(0)` ile pod RAM tüketimini düşük tutar.
+- **`logits_to_keep=1` + Canlı İlerleme:** Qwen3-Reranker modellerinde yalnızca son token lojiti hesaplanır (`use_cache=False`); her 10 saniyede bir canlı hız, kalan süre (ETA), GPU VRAM ve Pod RAM çıktısı basılır.
+
+### Gerekli watsonx.ai Data Asset Dosyaları
+1. `fiue.pdf`
+2. `sut.pdf`
+3. `bilge-embedding-1b.zip`
+4. `bge-reranker-v2-m3.zip` *(Not: `onnx/` klasörü hariç paketlenebilir)*
+5. `qwen3-reranker-0.6b.zip`
+6. `qwen3-reranker-4b.zip`
+
+Çıktılar `results_reranker_v1_wx/` klasörüne ve proje Data Asset'ine (`yonetici_ozeti.html` + `results_reranker_v1_wx_bundle.zip`) otomatik kaydedilir.
