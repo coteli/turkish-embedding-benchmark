@@ -1,0 +1,143 @@
+{
+  "benchmark_version": "reranker_v1.1_bilge_multi_reranker",
+  "timestamp": "2026-12-18 06:51",
+  "run_mode": "full",
+  "is_watsonx": true,
+  "watsonx_has_mount": true,
+  "git_commit": "offline/unknown",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Linux-5.14.0-570.131.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "torch": "2.6.0",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "device": "cuda",
+    "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+    "gpu_mem_gb": 16.0,
+    "effective_vcpus": 4,
+    "effective_ram_gb": 32.0,
+    "extract_storage": "/tmp/models_reranker_v1 (tmpfs=False)",
+    "bf16_supported": true
+  },
+  "stage1": {
+    "model": "BILGEM-AI/Bilge-embedding-1B",
+    "selected_prompt_dev": "Resmî Mevzuat Yönergesi",
+    "selected_bm25_dev": "Türkçe F5 Önek Kök",
+    "telemetry": {
+      "model": "Bilge-Embedding-1B (TÜBİTAK)",
+      "load_sec": 28.51,
+      "embed_p50_ms": 8.4,
+      "embed_p95_ms": 9.6,
+      "bm25_p50_ms": 4.89,
+      "bm25_p95_ms": 7.57,
+      "stage1_total_p50_ms": 13.3,
+      "stage1_total_p95_ms": 17.2,
+      "gpu_peak_gb": 2.82,
+      "pod_ram_gb": 5.88,
+      "vram_label": "CUDA Peak"
+    },
+    "test_dense_mrr10": 0.8187,
+    "test_hyb_mrr10": 0.8845,
+    "test_hyb_hit1_pct": 83.3
+  },
+  "stage2": {
+    "rerankers_evaluated": [
+      "bge-reranker-v2-m3",
+      "qwen3-reranker-0.6b",
+      "qwen3-reranker-4b"
+    ],
+    "skipped_rerankers": [],
+    "accuracy_leader": "Qwen3-Reranker-4B",
+    "production_preference_ranking": [
+      "BGE-Reranker-v2-m3 (BAAI)",
+      "Qwen3-Reranker-4B",
+      "Qwen3-Reranker-0.6B"
+    ],
+    "equivalence_groups_top20": {
+      "Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-20 Standart)": "A",
+      "Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-20 Standart)": "A",
+      "Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-20 Standart)": "A"
+    },
+    "per_reranker": {
+      "bge-reranker-v2-m3": {
+        "repo_id": "BAAI/bge-reranker-v2-m3",
+        "selected_instruction_dev": "Doğrudan Cross-Encoder (Yönergesiz)",
+        "gpu_peak_gb": 3.78,
+        "pod_ram_gb": 7.53,
+        "latency_by_k": {
+          "10": {
+            "p50_ms": 55.6,
+            "p95_ms": 67.2,
+            "mean_ms": 58.3
+          },
+          "20": {
+            "p50_ms": 122.7,
+            "p95_ms": 131.7,
+            "mean_ms": 121.6
+          },
+          "30": {
+            "p50_ms": 184.9,
+            "p95_ms": 204.3,
+            "mean_ms": 182.8
+          }
+        },
+        "test_top20_mrr10": 0.9458,
+        "test_top20_hit1_pct": 91.3,
+        "test_top20_hit3_pct": 97.6
+      },
+      "qwen3-reranker-0.6b": {
+        "repo_id": "Qwen/Qwen3-Reranker-0.6B",
+        "selected_instruction_dev": "SGK Mevzuat Görev Yönergesi",
+        "gpu_peak_gb": 10.63,
+        "pod_ram_gb": 7.32,
+        "latency_by_k": {
+          "10": {
+            "p50_ms": 478.4,
+            "p95_ms": 526.7,
+            "mean_ms": 479.5
+          },
+          "20": {
+            "p50_ms": 979.8,
+            "p95_ms": 1106.1,
+            "mean_ms": 994.4
+          },
+          "30": {
+            "p50_ms": 1460.7,
+            "p95_ms": 1652.8,
+            "mean_ms": 1497.2
+          }
+        },
+        "test_top20_mrr10": 0.9175,
+        "test_top20_hit1_pct": 87.3,
+        "test_top20_hit3_pct": 96.0
+      },
+      "qwen3-reranker-4b": {
+        "repo_id": "Qwen/Qwen3-Reranker-4B",
+        "selected_instruction_dev": "Resmî Genel Yönerge (Model Kartı)",
+        "gpu_peak_gb": 12.56,
+        "pod_ram_gb": 19.59,
+        "latency_by_k": {
+          "10": {
+            "p50_ms": 1401.7,
+            "p95_ms": 1494.3,
+            "mean_ms": 1398.6
+          },
+          "20": {
+            "p50_ms": 2687.8,
+            "p95_ms": 2857.3,
+            "mean_ms": 2686.6
+          },
+          "30": {
+            "p50_ms": 3963.1,
+            "p95_ms": 4142.2,
+            "mean_ms": 3934.0
+          }
+        },
+        "test_top20_mrr10": 0.9616,
+        "test_top20_hit1_pct": 93.7,
+        "test_top20_hit3_pct": 99.2
+      }
+    }
+  },
+  "verdict": "Yerli Bilge-Embedding-1B (TÜBİTAK) + BM25 Hibrit 1. aşama aday havuzu (Top-20) üzerine 2. aşama Reranker eklendiğinde en yüksek arama doğruluğunu Qwen3-Reranker-4B elde ederek Test MRR@10 skorunu 0.8845 → 0.9616 (+0.0771, %95 GA [0.934 – 0.987]), ilk sırada tam isabeti (Hit@1) %83.3 → %93.7 (+10.3 puan; Saf Bilge-1B'ye göre +19.8 puan) ve ilk 3 sonuç isabetini (Hit@3) %92.9 → %99.2 seviyesine taşımıştır. Üst gruptaki [Qwen3-Reranker-4B, BGE-Reranker-v2-m3 (BAAI), Qwen3-Reranker-0.6B] modelleri arasındaki MRR@10 farkı örneklem yanılma payı içinde kaldığından (p ≥ 0,05, Grup A), kalite, hız ve tek 16 GB GPU bellek ekonomisini birleştiren Üretim Uygunluk Sıralamasında #1 BGE-Reranker-v2-m3 (BAAI) (93.1/100) birincil üretim tercihi olarak öne çıkmaktadır."
+}

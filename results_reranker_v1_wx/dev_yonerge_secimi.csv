@@ -1,0 +1,5 @@
+﻿Reranker,Yönerge,Dev MRR@10,Dev Hit@1 (%),Dev Hit@3 (%),Dev nDCG@5,Süre (sn)
+Qwen3-Reranker-0.6B,Resmî Genel Yönerge (Model Kartı),0.858,79.6,92.6,0.8674,48.6
+Qwen3-Reranker-0.6B,SGK Mevzuat Görev Yönergesi,0.8833,83.3,92.6,0.8971,49.3
+Qwen3-Reranker-4B,Resmî Genel Yönerge (Model Kartı),0.9352,92.6,94.4,0.9376,139.9
+Qwen3-Reranker-4B,SGK Mevzuat Görev Yönergesi,0.9259,90.7,94.4,0.9308,142.0

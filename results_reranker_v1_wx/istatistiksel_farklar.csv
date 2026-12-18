@@ -1,0 +1,10 @@
+﻿Karşılaştırma Türü,Karşılaştırma,MRR@10 Farkı (A − B),MRR@10 Fark %95 GA,Hit@1 Farkı (puan),Hit@1 Fark %95 GA,Sırası Yükselen / Düşen / Eşit,Ham p-Değeri,Düzeltilmiş p-Değeri,"İstatistiksel Sonuç (p < 0,05)"
+Reranker vs 1. Aşama Baz,Qwen3-Reranker-4B (Top-20) vs Bilge-1B + BM25 (Reranker'sız),0.0771,[+0.036 – +0.121],10.3,[+4.0 – +16.7],19 / 3 / 104,0.0003,0.0021,Anlamlı Fark / İyileşme
+Reranker vs Saf Bilge-1B,Qwen3-Reranker-4B (Top-20) vs Saf Bilge-1B (Reranker'sız),0.143,[+0.088 – +0.200],19.8,[+11.9 – +28.6],31 / 5 / 90,0.0001,0.0009,Anlamlı Fark / İyileşme
+Reranker vs 1. Aşama Baz,BGE-Reranker-v2-m3 (BAAI) (Top-20) vs Bilge-1B + BM25 (Reranker'sız),0.0613,[+0.024 – +0.102],7.9,[+2.4 – +13.5],15 / 3 / 108,0.0017,0.0085,Anlamlı Fark / İyileşme
+Reranker vs Saf Bilge-1B,BGE-Reranker-v2-m3 (BAAI) (Top-20) vs Saf Bilge-1B (Reranker'sız),0.1272,[+0.074 – +0.181],17.5,[+9.5 – +25.4],30 / 5 / 91,0.0001,0.0009,Anlamlı Fark / İyileşme
+Reranker vs 1. Aşama Baz,Qwen3-Reranker-0.6B (Top-20) vs Bilge-1B + BM25 (Reranker'sız),0.033,[-0.007 – +0.076],4.0,[-2.4 – +10.3],14 / 9 / 103,0.1334,0.2668,Fark Yok (Eşdeğer)
+Reranker vs Saf Bilge-1B,Qwen3-Reranker-0.6B (Top-20) vs Saf Bilge-1B (Reranker'sız),0.0989,[+0.048 – +0.152],13.5,[+6.3 – +21.4],27 / 7 / 92,0.0003,0.0021,Anlamlı Fark / İyileşme
+Reranker Modelleri Arası,Qwen3-Reranker-4B vs BGE-Reranker-v2-m3 (BAAI) (Hibrit Top-20),0.0158,[-0.009 – +0.043],2.4,[-2.4 – +7.1],7 / 4 / 115,0.2728,0.2728,Fark Yok (Eşdeğer)
+Reranker Modelleri Arası,Qwen3-Reranker-4B vs Qwen3-Reranker-0.6B (Hibrit Top-20),0.0441,[+0.007 – +0.083],6.3,[+0.0 – +12.7],13 / 4 / 109,0.0257,0.1028,Fark Yok (Eşdeğer)
+Reranker Modelleri Arası,BGE-Reranker-v2-m3 (BAAI) vs Qwen3-Reranker-0.6B (Hibrit Top-20),0.0283,[-0.002 – +0.059],4.0,[-1.6 – +9.5],13 / 5 / 108,0.0768,0.2304,Fark Yok (Eşdeğer)

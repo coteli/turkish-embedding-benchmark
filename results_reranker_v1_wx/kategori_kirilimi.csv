@@ -1,0 +1,46 @@
+﻿Sistem,Kategori,Soru Sayısı,MRR@10,MRR@10 %95 GA,Hit@1 (%),Hit@3 (%),Hit@5 (%)
+BM25 (Kelime Temelli — 1. Aşama),Doğrudan Kural,42,0.9643,[0.917 – 1.000],92.9,100.0,100.0
+BM25 (Kelime Temelli — 1. Aşama),Günlük Türkçe / Paraphrase,42,0.6459,[0.514 – 0.771],57.1,69.0,76.2
+BM25 (Kelime Temelli — 1. Aşama),Çeldiricili / İnce Ayrım,42,0.9325,[0.873 – 0.984],88.1,100.0,100.0
+Bilge-Embedding-1B (Saf — TÜBİTAK),Doğrudan Kural,42,0.8571,[0.760 – 0.942],81.0,90.5,95.2
+Bilge-Embedding-1B (Saf — TÜBİTAK),Günlük Türkçe / Paraphrase,42,0.6981,[0.578 – 0.809],59.5,81.0,83.3
+Bilge-Embedding-1B (Saf — TÜBİTAK),Çeldiricili / İnce Ayrım,42,0.9008,[0.837 – 0.960],81.0,100.0,100.0
+Bilge-1B + BM25 Hibrit (1. Aşama Baz),Doğrudan Kural,42,0.9484,[0.885 – 1.000],92.9,97.6,97.6
+Bilge-1B + BM25 Hibrit (1. Aşama Baz),Günlük Türkçe / Paraphrase,42,0.7567,[0.642 – 0.860],66.7,81.0,88.1
+Bilge-1B + BM25 Hibrit (1. Aşama Baz),Çeldiricili / İnce Ayrım,42,0.9484,[0.897 – 0.988],90.5,100.0,100.0
+Bilge-1B (Saf) → BGE-Reranker-v2-m3 (BAAI) (Top-20),Doğrudan Kural,42,0.9722,[0.929 – 1.000],95.2,100.0,100.0
+Bilge-1B (Saf) → BGE-Reranker-v2-m3 (BAAI) (Top-20),Günlük Türkçe / Paraphrase,42,0.854,[0.751 – 0.940],81.0,88.1,90.5
+Bilge-1B (Saf) → BGE-Reranker-v2-m3 (BAAI) (Top-20),Çeldiricili / İnce Ayrım,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-10 Hızlı),Doğrudan Kural,42,0.9762,[0.929 – 1.000],97.6,97.6,97.6
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-10 Hızlı),Günlük Türkçe / Paraphrase,42,0.8667,[0.774 – 0.945],81.0,90.5,95.2
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-10 Hızlı),Çeldiricili / İnce Ayrım,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-20 Standart),Doğrudan Kural,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-20 Standart),Günlük Türkçe / Paraphrase,42,0.8851,[0.797 – 0.957],83.3,92.9,95.2
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-20 Standart),Çeldiricili / İnce Ayrım,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-30 Geniş),Doğrudan Kural,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-30 Geniş),Günlük Türkçe / Paraphrase,42,0.8844,[0.796 – 0.957],83.3,92.9,95.2
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-30 Geniş),Çeldiricili / İnce Ayrım,42,0.9762,[0.940 – 1.000],95.2,100.0,100.0
+Bilge-1B (Saf) → Qwen3-Reranker-0.6B (Top-20),Doğrudan Kural,42,0.9821,[0.946 – 1.000],97.6,97.6,100.0
+Bilge-1B (Saf) → Qwen3-Reranker-0.6B (Top-20),Günlük Türkçe / Paraphrase,42,0.7758,[0.663 – 0.875],69.0,85.7,88.1
+Bilge-1B (Saf) → Qwen3-Reranker-0.6B (Top-20),Çeldiricili / İnce Ayrım,42,0.9603,[0.913 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-10 Hızlı),Doğrudan Kural,42,0.9762,[0.929 – 1.000],97.6,97.6,97.6
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-10 Hızlı),Günlük Türkçe / Paraphrase,42,0.8065,[0.704 – 0.897],71.4,90.5,92.9
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-10 Hızlı),Çeldiricili / İnce Ayrım,42,0.9603,[0.913 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-20 Standart),Doğrudan Kural,42,1.0,[1.000 – 1.000],100.0,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-20 Standart),Günlük Türkçe / Paraphrase,42,0.7923,[0.689 – 0.886],69.0,88.1,92.9
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-20 Standart),Çeldiricili / İnce Ayrım,42,0.9603,[0.913 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-30 Geniş),Doğrudan Kural,42,1.0,[1.000 – 1.000],100.0,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-30 Geniş),Günlük Türkçe / Paraphrase,42,0.779,[0.671 – 0.876],69.0,85.7,90.5
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-30 Geniş),Çeldiricili / İnce Ayrım,42,0.9603,[0.913 – 1.000],92.9,100.0,100.0
+Bilge-1B (Saf) → Qwen3-Reranker-4B (Top-20),Doğrudan Kural,42,0.9677,[0.915 – 1.000],95.2,97.6,97.6
+Bilge-1B (Saf) → Qwen3-Reranker-4B (Top-20),Günlük Türkçe / Paraphrase,42,0.8968,[0.802 – 0.976],88.1,90.5,90.5
+Bilge-1B (Saf) → Qwen3-Reranker-4B (Top-20),Çeldiricili / İnce Ayrım,42,0.9643,[0.929 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-10 Hızlı),Doğrudan Kural,42,0.9643,[0.905 – 1.000],95.2,97.6,97.6
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-10 Hızlı),Günlük Türkçe / Paraphrase,42,0.9286,[0.845 – 0.988],90.5,95.2,95.2
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-10 Hızlı),Çeldiricili / İnce Ayrım,42,0.9643,[0.929 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-20 Standart),Doğrudan Kural,42,0.9722,[0.929 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-20 Standart),Günlük Türkçe / Paraphrase,42,0.9484,[0.881 – 1.000],92.9,97.6,97.6
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-20 Standart),Çeldiricili / İnce Ayrım,42,0.9643,[0.929 – 1.000],92.9,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-30 Geniş),Doğrudan Kural,42,0.9722,[0.929 – 1.000],95.2,100.0,100.0
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-30 Geniş),Günlük Türkçe / Paraphrase,42,0.9484,[0.881 – 1.000],92.9,97.6,97.6
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-30 Geniş),Çeldiricili / İnce Ayrım,42,0.9643,[0.929 – 1.000],92.9,100.0,100.0

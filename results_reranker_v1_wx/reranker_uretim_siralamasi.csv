@@ -1,0 +1,4 @@
+﻿Üretim Tercih Sırası,Reranker,Parametre,Başarı Grubu,Üretim Uygunluk Skoru (100),Kalite Puanı (100),Cevapsız Ayırma Puanı (100),Test MRR@10,Hit@1 (%),Hit@3 (%),Uçtan Uca Medyan / P95 (ms),Bilge-1B + Reranker Toplam VRAM,Tek 16 GB MIG GPU Dağıtım Durumu
+#1,BGE-Reranker-v2-m3 (BAAI),568M,A,93.14,94.2,98.14,0.9458,91.3,97.6,136 / 149 ms,6.60 GB (2.82 + 3.78),Tek 16 GB GPU'da Birlikte Çalışır (~6.6 / 16 GB)
+#2,Qwen3-Reranker-4B,4.0B,A,87.23,96.02,99.61,0.9616,93.7,99.2,2701 / 2874 ms,15.38 GB (2.82 + 12.56),2 × 16 GB GPU Gerekir (~15.4 GB)
+#3,Qwen3-Reranker-0.6B,0.6B,A,86.89,91.27,96.47,0.9175,87.3,96.0,993 / 1123 ms,13.45 GB (2.82 + 10.63),Tek 16 GB GPU'da Birlikte Çalışır (~13.4 / 16 GB)

@@ -1,0 +1,16 @@
+﻿Sistem,Aşama,Test MRR@10,MRR@10 %95 Güven Aralığı,Hit@1 (%),Hit@3 (%),Hit@5 (%),Recall@5 (%),nDCG@5,Kural MRR@10,Günlük TR MRR@10,Çeldiricili MRR@10
+BM25 (Kelime Temelli — 1. Aşama),1. Aşama (Reranker'sız),0.8476,[0.789 – 0.900],79.4,89.7,92.1,91.1,0.8586,0.9643,0.6459,0.9325
+Bilge-Embedding-1B (Saf — TÜBİTAK),1. Aşama (Reranker'sız),0.8187,[0.762 – 0.872],73.8,90.5,92.9,91.8,0.837,0.8571,0.6981,0.9008
+Bilge-1B + BM25 Hibrit (1. Aşama Baz),1. Aşama (Reranker'sız),0.8845,[0.836 – 0.929],83.3,92.9,95.2,94.7,0.8954,0.9484,0.7567,0.9484
+Bilge-1B (Saf) → BGE-Reranker-v2-m3 (BAAI) (Top-20),2. Aşama (Saf → Reranker),0.9341,[0.895 – 0.968],90.5,96.0,96.8,95.9,0.936,0.9722,0.854,0.9762
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-10 Hızlı),2. Aşama (Hibrit → Reranker),0.9397,[0.901 – 0.972],91.3,96.0,97.6,97.1,0.9445,0.9762,0.8667,0.9762
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-20 Standart),2. Aşama (Hibrit → Reranker),0.9458,[0.911 – 0.975],91.3,97.6,98.4,97.5,0.9485,0.9762,0.8851,0.9762
+Bilge-1B + BM25 → BGE-Reranker-v2-m3 (BAAI) (Top-30 Geniş),2. Aşama (Hibrit → Reranker),0.9456,[0.911 – 0.975],91.3,97.6,98.4,97.5,0.9485,0.9762,0.8844,0.9762
+Bilge-1B (Saf) → Qwen3-Reranker-0.6B (Top-20),2. Aşama (Saf → Reranker),0.9061,[0.860 – 0.947],86.5,94.4,96.0,95.1,0.914,0.9821,0.7758,0.9603
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-10 Hızlı),2. Aşama (Hibrit → Reranker),0.9144,[0.872 – 0.953],87.3,96.0,96.8,96.3,0.9237,0.9762,0.8065,0.9603
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-20 Standart),2. Aşama (Hibrit → Reranker),0.9175,[0.876 – 0.954],87.3,96.0,97.6,96.7,0.9255,1.0,0.7923,0.9603
+Bilge-1B + BM25 → Qwen3-Reranker-0.6B (Top-30 Geniş),2. Aşama (Hibrit → Reranker),0.9131,[0.870 – 0.952],87.3,95.2,96.8,95.9,0.9191,1.0,0.779,0.9603
+Bilge-1B (Saf) → Qwen3-Reranker-4B (Top-20),2. Aşama (Saf → Reranker),0.9429,[0.905 – 0.976],92.1,96.0,96.0,95.5,0.9431,0.9677,0.8968,0.9643
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-10 Hızlı),2. Aşama (Hibrit → Reranker),0.9524,[0.917 – 0.980],92.9,97.6,97.6,97.1,0.956,0.9643,0.9286,0.9643
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-20 Standart),2. Aşama (Hibrit → Reranker),0.9616,[0.934 – 0.987],93.7,99.2,99.2,98.3,0.9654,0.9722,0.9484,0.9643
+Bilge-1B + BM25 → Qwen3-Reranker-4B (Top-30 Geniş),2. Aşama (Hibrit → Reranker),0.9616,[0.934 – 0.987],93.7,99.2,99.2,98.3,0.9654,0.9722,0.9484,0.9643
