@@ -1,8 +1,8 @@
-﻿Sistem,Key,"fiue Soruları (Sadece fiue, 55 ch) Test MRR@10","fiue Soruları (Birleşik fiue+sut, 1262 ch) Test MRR@10",Ölçek Farkı (MRR@10),SUT Soruları (Birleşik fiue+sut) Test MRR@10
-Multilingual-E5-Large,e5-large,0.7678,0.6757,-0.092,0.8886
-BGE-M3 (BAAI),bge-m3,0.7441,0.6144,-0.1297,0.872
-EmbeddingGemma-2 (Text),embeddinggemma-2,0.7612,0.6056,-0.1556,0.8762
-Nomic-Embed-v2-MoE,nomic-v2,0.8337,0.7157,-0.1181,0.8832
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.8046,0.6507,-0.1539,0.8582
-Qwen3-Embedding-4B,qwen3-4b,0.874,0.6858,-0.1882,0.9277
-BM25 (Kelime Temelli),bm25,0.9062,0.8333,-0.0729,0.8509
+﻿Sistem,Key,"fiue Soruları (Sadece fiue, 55 ch) Recall@20 (%)","fiue Soruları (Birleşik fiue+sut, 1262 ch) Recall@20 (%)","Ölçek Farkı (Recall@20, puan)",SUT Soruları (Birleşik fiue+sut) Recall@20 (%),Birleşik Korpus Saf Embedding MRR@10
+Multilingual-E5-Large,e5-large,100.0,87.5,-12.5,99.0,0.848
+BGE-M3 (BAAI),bge-m3,100.0,85.4,-14.6,98.0,0.8229
+EmbeddingGemma-2 (Text),embeddinggemma-2,100.0,87.5,-12.5,99.0,0.8247
+Nomic-Embed-v2-MoE,nomic-v2,100.0,91.7,-8.3,99.0,0.8513
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,100.0,91.7,-8.3,98.0,0.8187
+Qwen3-Embedding-4B,qwen3-4b,100.0,87.5,-12.5,100.0,0.8816
+BM25 (Kelime Temelli),bm25,100.0,91.7,-8.3,96.1,0.8476

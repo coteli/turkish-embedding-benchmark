@@ -1,6 +1,20 @@
 {
-  "benchmark_version": "3.0",
-  "timestamp": "2026-12-16 07:00",
+  "benchmark_version": "4.0",
+  "architecture_mode": "stage1_retriever_for_reranker",
+  "reranker_target_k": 20,
+  "stage1_quality_weights": {
+    "hyb_recall20": 0.35,
+    "dense_recall20": 0.25,
+    "hyb_recall10": 0.2,
+    "hyb_mrr10": 0.2
+  },
+  "production_ranking_weights": {
+    "stage1_quality": 0.55,
+    "latency_budget": 0.15,
+    "long_ctx_tr": 0.15,
+    "memory_storage": 0.15
+  },
+  "timestamp": "2026-12-17 07:05",
   "run_mode": "full",
   "is_watsonx": true,
   "watsonx_has_mount": true,
@@ -61,10 +75,22 @@
   "top_equivalence_group": [
     "qwen3-4b",
     "nomic-v2",
+    "bilge-1b",
     "e5-large",
+    "embeddinggemma-2",
+    "bge-m3"
+  ],
+  "production_preference_ranking": [
     "bge-m3",
     "bilge-1b",
-    "embeddinggemma-2"
+    "embeddinggemma-2",
+    "e5-large",
+    "nomic-v2",
+    "qwen3-4b"
   ],
-  "verdict": "Birleşik mevzuat (fiue + sut) test kümesinde (126 cevaplı soru) en yüksek arama skorunu Qwen3-Embedding-4B (MRR@10 = 0.882 [%95 Güven Aralığı: 0.831–0.927]) elde etmiş olmakla birlikte, üst gruptaki [Qwen3-Embedding-4B, Nomic-Embed-v2-MoE, Multilingual-E5-Large, BGE-M3 (BAAI), Bilge-Embedding-1B (TÜBİTAK), EmbeddingGemma-2 (Text)] modelleri arasındaki arama başarımı farkı istatistiksel olarak anlamlı değildir (p ≥ 0,05; küçük puan farkları örneklem yanılma payı içinde kaldığından tümü Grup A başarı kümesindedir). Bu nedenle nihai model seçimi yalnızca küçük MRR puan farkına değil; uzun metin kapasitesi (8K–32K), Türkçe token verimliliği, vektör depolama maliyeti ve sorgu yanıt hızı dengesine dayandırılmalıdır."
+  "recommended_stage2_reranker_finalists": [
+    "bge-m3",
+    "bilge-1b"
+  ],
+  "verdict": "2. aşamasında Reranker kullanılacak kurumsal RAG mimarisinde, en yüksek saf aday havuzu puanını Qwen3-Embedding-4B (Reranker Aday Skoru: 96.72/100 [%95 Güven Aralığı: 94.07–98.83], Hibrit Top-20 Yakalama: %98.4, 126 soruda yalnızca 1 kayıp) elde etmiştir. Saf aday yakalama tavanında [Qwen3-Embedding-4B, Nomic-Embed-v2-MoE, Bilge-Embedding-1B (TÜBİTAK), Multilingual-E5-Large, EmbeddingGemma-2 (Text), BGE-M3 (BAAI)] modelleri istatistiksel olarak eşdeğer üst grubu (Grup A, p ≥ 0,05) oluşturduğundan; Reranker öncesi sorgu hızı bütçesi (%15), uzun SUT maddelerinde kırpılmama ve Türkçe verimliliği (%15) ile vektör DB/VRAM ekonomisi (%15) birlikte değerlendirildiğinde kurumsal üretim tercih sıralamasında #1 sırada BGE-M3 (BAAI) (94.5/100) öne çıkmaktadır. Bir sonraki Reranker karşılaştırma aşamasına [BGE-M3 (BAAI), Bilge-Embedding-1B (TÜBİTAK)] finalistleriyle ilerlenmesi önerilir."
 }

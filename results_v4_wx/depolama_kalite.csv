@@ -1,39 +1,39 @@
-﻿Model,Key,Şema,Boyut,1M Chunk Depolama (GB),Test MRR@10,Test Hit@1 (%),Test Hit@5 (%),Test Recall@20 (%),MRR@10 Kaybı (vs FP32)
-Multilingual-E5-Large,e5-large,FP32 (1024d),1024,3.815,0.848,78.6,92.1,96.8,0.0
-Multilingual-E5-Large,e5-large,FP16 (1024d),1024,1.907,0.848,78.6,92.1,96.8,0.0
-Multilingual-E5-Large,e5-large,int8 (1024d),1024,0.957,0.8534,79.4,92.1,96.8,0.0054
-Multilingual-E5-Large,e5-large,Binary 1-bit (1024b),1024,0.119,0.6278,53.2,77.8,84.5,-0.2202
-Multilingual-E5-Large,e5-large,Binary + Top100 Rerank (1024b),1024,0.119,0.8374,78.6,90.5,90.5,-0.0106
-BGE-M3 (BAAI),bge-m3,FP32 (1024d),1024,3.815,0.8229,74.6,92.9,95.6,0.0
-BGE-M3 (BAAI),bge-m3,FP16 (1024d),1024,1.907,0.8229,74.6,92.9,95.6,0.0
-BGE-M3 (BAAI),bge-m3,int8 (1024d),1024,0.957,0.8216,74.6,92.9,95.6,-0.0013
-BGE-M3 (BAAI),bge-m3,Binary 1-bit (1024b),1024,0.119,0.79,74.6,84.9,91.3,-0.0329
-BGE-M3 (BAAI),bge-m3,Binary + Top100 Rerank (1024b),1024,0.119,0.823,74.6,92.9,95.6,0.0001
-EmbeddingGemma-2 (Text),embeddinggemma-2,FP32 (768d),768,2.861,0.8247,76.2,91.3,96.8,0.0
-EmbeddingGemma-2 (Text),embeddinggemma-2,FP16 (768d),768,1.431,0.8247,76.2,91.3,96.8,0.0
-EmbeddingGemma-2 (Text),embeddinggemma-2,int8 (768d),768,0.719,0.8259,76.2,90.5,96.0,0.0012
-EmbeddingGemma-2 (Text),embeddinggemma-2,Binary 1-bit (768b),768,0.089,0.748,65.9,84.9,90.9,-0.0767
-EmbeddingGemma-2 (Text),embeddinggemma-2,Binary + Top100 Rerank (768b),768,0.089,0.8249,76.2,91.3,96.0,0.0002
-EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 512d (FP16),512,0.954,0.8303,77.0,90.5,96.0,0.0056
-EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 256d (FP16),256,0.477,0.8065,74.6,88.9,94.4,-0.0182
-EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 128d (FP16),128,0.238,0.7645,71.4,81.7,90.1,-0.0602
-Nomic-Embed-v2-MoE,nomic-v2,FP32 (768d),768,2.861,0.8513,79.4,92.1,97.6,0.0
-Nomic-Embed-v2-MoE,nomic-v2,FP16 (768d),768,1.431,0.8513,79.4,92.1,97.6,0.0
-Nomic-Embed-v2-MoE,nomic-v2,int8 (768d),768,0.719,0.8508,79.4,92.9,97.6,-0.0005
-Nomic-Embed-v2-MoE,nomic-v2,Binary 1-bit (768b),768,0.089,0.8015,75.4,87.3,94.0,-0.0498
-Nomic-Embed-v2-MoE,nomic-v2,Binary + Top100 Rerank (768b),768,0.089,0.8488,79.4,91.3,96.0,-0.0025
-Nomic-Embed-v2-MoE,nomic-v2,MRL 256d (FP16),256,0.477,0.8058,75.4,87.3,94.0,-0.0455
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,FP32 (2048d),2048,7.629,0.8187,73.8,92.9,96.8,0.0
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,FP16 (2048d),2048,3.815,0.8187,73.8,92.9,96.8,0.0
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,int8 (2048d),2048,1.911,0.8188,73.8,92.9,96.8,0.0001
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Binary 1-bit (2048b),2048,0.238,0.8434,78.6,91.3,96.8,0.0247
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Binary + Top100 Rerank (2048b),2048,0.238,0.8187,73.8,92.9,96.8,0.0
-Qwen3-Embedding-4B,qwen3-4b,FP32 (2560d),2560,9.537,0.8816,82.5,95.2,97.6,0.0
-Qwen3-Embedding-4B,qwen3-4b,FP16 (2560d),2560,4.768,0.8816,82.5,95.2,97.6,0.0
-Qwen3-Embedding-4B,qwen3-4b,int8 (2560d),2560,2.388,0.8816,82.5,95.2,97.6,0.0
-Qwen3-Embedding-4B,qwen3-4b,Binary 1-bit (2560b),2560,0.298,0.8753,82.5,96.0,98.0,-0.0063
-Qwen3-Embedding-4B,qwen3-4b,Binary + Top100 Rerank (2560b),2560,0.298,0.8816,82.5,95.2,97.6,0.0
-Qwen3-Embedding-4B,qwen3-4b,MRL 1024d (FP16),1024,1.907,0.8891,84.9,95.2,96.8,0.0075
-Qwen3-Embedding-4B,qwen3-4b,MRL 768d (FP16),768,1.431,0.8822,83.3,95.2,96.8,0.0006
-Qwen3-Embedding-4B,qwen3-4b,MRL 512d (FP16),512,0.954,0.8647,80.2,95.2,97.6,-0.0169
-Qwen3-Embedding-4B,qwen3-4b,MRL 256d (FP16),256,0.477,0.8321,77.0,91.3,96.0,-0.0495
+﻿Model,Key,Şema,Boyut,1M Chunk Depolama (GB),Test Recall@20 (%),Test Recall@10 (%),Test MRR@10,Test Hit@1 (%),Test Hit@5 (%),"Recall@20 Farkı (vs FP32, puan)",MRR@10 Kaybı (vs FP32)
+Multilingual-E5-Large,e5-large,FP32 (1024d),1024,3.815,96.8,96.0,0.848,78.6,92.1,0.0,0.0
+Multilingual-E5-Large,e5-large,FP16 (1024d),1024,1.907,96.8,96.0,0.848,78.6,92.1,0.0,0.0
+Multilingual-E5-Large,e5-large,int8 (1024d),1024,0.957,96.8,96.0,0.8534,79.4,92.1,0.0,0.0054
+Multilingual-E5-Large,e5-large,Binary 1-bit (1024b),1024,0.119,84.5,80.4,0.6278,53.2,77.8,-12.3,-0.2202
+Multilingual-E5-Large,e5-large,Binary + Top100 Rerank (1024b),1024,0.119,90.5,90.5,0.8374,78.6,90.5,-6.3,-0.0106
+BGE-M3 (BAAI),bge-m3,FP32 (1024d),1024,3.815,95.6,94.8,0.8229,74.6,92.9,0.0,0.0
+BGE-M3 (BAAI),bge-m3,FP16 (1024d),1024,1.907,95.6,94.8,0.8229,74.6,92.9,0.0,0.0
+BGE-M3 (BAAI),bge-m3,int8 (1024d),1024,0.957,95.6,94.8,0.8216,74.6,92.9,0.0,-0.0013
+BGE-M3 (BAAI),bge-m3,Binary 1-bit (1024b),1024,0.119,91.3,87.0,0.79,74.6,84.9,-4.3,-0.0329
+BGE-M3 (BAAI),bge-m3,Binary + Top100 Rerank (1024b),1024,0.119,95.6,94.8,0.823,74.6,92.9,0.0,0.0001
+EmbeddingGemma-2 (Text),embeddinggemma-2,FP32 (768d),768,2.861,96.8,93.7,0.8247,76.2,91.3,0.0,0.0
+EmbeddingGemma-2 (Text),embeddinggemma-2,FP16 (768d),768,1.431,96.8,93.7,0.8247,76.2,91.3,0.0,0.0
+EmbeddingGemma-2 (Text),embeddinggemma-2,int8 (768d),768,0.719,96.0,93.7,0.8259,76.2,90.5,-0.8,0.0012
+EmbeddingGemma-2 (Text),embeddinggemma-2,Binary 1-bit (768b),768,0.089,90.9,88.5,0.748,65.9,84.9,-5.9,-0.0767
+EmbeddingGemma-2 (Text),embeddinggemma-2,Binary + Top100 Rerank (768b),768,0.089,96.0,93.7,0.8249,76.2,91.3,-0.8,0.0002
+EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 512d (FP16),512,0.954,96.0,92.9,0.8303,77.0,90.5,-0.8,0.0056
+EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 256d (FP16),256,0.477,94.4,91.3,0.8065,74.6,88.9,-2.4,-0.0182
+EmbeddingGemma-2 (Text),embeddinggemma-2,MRL 128d (FP16),128,0.238,90.1,86.5,0.7645,71.4,81.7,-6.7,-0.0602
+Nomic-Embed-v2-MoE,nomic-v2,FP32 (768d),768,2.861,97.6,96.8,0.8513,79.4,92.1,0.0,0.0
+Nomic-Embed-v2-MoE,nomic-v2,FP16 (768d),768,1.431,97.6,96.8,0.8513,79.4,92.1,0.0,0.0
+Nomic-Embed-v2-MoE,nomic-v2,int8 (768d),768,0.719,97.6,96.8,0.8508,79.4,92.9,0.0,-0.0005
+Nomic-Embed-v2-MoE,nomic-v2,Binary 1-bit (768b),768,0.089,94.0,90.5,0.8015,75.4,87.3,-3.6,-0.0498
+Nomic-Embed-v2-MoE,nomic-v2,Binary + Top100 Rerank (768b),768,0.089,96.0,95.2,0.8488,79.4,91.3,-1.6,-0.0025
+Nomic-Embed-v2-MoE,nomic-v2,MRL 256d (FP16),256,0.477,94.0,90.7,0.8058,75.4,87.3,-3.6,-0.0455
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,FP32 (2048d),2048,7.629,96.8,95.2,0.8187,73.8,92.9,0.0,0.0
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,FP16 (2048d),2048,3.815,96.8,95.2,0.8187,73.8,92.9,0.0,0.0
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,int8 (2048d),2048,1.911,96.8,95.2,0.8188,73.8,92.9,0.0,0.0001
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Binary 1-bit (2048b),2048,0.238,96.8,94.8,0.8434,78.6,91.3,0.0,0.0247
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,Binary + Top100 Rerank (2048b),2048,0.238,96.8,95.2,0.8187,73.8,92.9,0.0,0.0
+Qwen3-Embedding-4B,qwen3-4b,FP32 (2560d),2560,9.537,97.6,96.8,0.8816,82.5,95.2,0.0,0.0
+Qwen3-Embedding-4B,qwen3-4b,FP16 (2560d),2560,4.768,97.6,96.8,0.8816,82.5,95.2,0.0,0.0
+Qwen3-Embedding-4B,qwen3-4b,int8 (2560d),2560,2.388,97.6,96.8,0.8816,82.5,95.2,0.0,0.0
+Qwen3-Embedding-4B,qwen3-4b,Binary 1-bit (2560b),2560,0.298,98.0,96.0,0.8753,82.5,96.0,0.4,-0.0063
+Qwen3-Embedding-4B,qwen3-4b,Binary + Top100 Rerank (2560b),2560,0.298,97.6,96.8,0.8816,82.5,95.2,0.0,0.0
+Qwen3-Embedding-4B,qwen3-4b,MRL 1024d (FP16),1024,1.907,96.8,96.0,0.8891,84.9,95.2,-0.8,0.0075
+Qwen3-Embedding-4B,qwen3-4b,MRL 768d (FP16),768,1.431,96.8,96.0,0.8822,83.3,95.2,-0.8,0.0006
+Qwen3-Embedding-4B,qwen3-4b,MRL 512d (FP16),512,0.954,97.6,96.4,0.8647,80.2,95.2,0.0,-0.0169
+Qwen3-Embedding-4B,qwen3-4b,MRL 256d (FP16),256,0.477,96.0,92.9,0.8321,77.0,91.3,-1.6,-0.0495

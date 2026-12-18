@@ -1,7 +1,7 @@
 ﻿Model,Key,Mevcut Skorlarla 1. Olma (%),Yanılma Payı Dahil 1. Olma (%),Senaryo Medyan Skoru,Senaryo Skor Aralığı
-Qwen3-Embedding-4B,qwen3-4b,100.0,93.9,86.58,80.7 – 94.8
-Nomic-Embed-v2-MoE,nomic-v2,0.0,3.0,81.1,66.5 – 91.4
-Multilingual-E5-Large,e5-large,0.0,1.7,81.32,69.4 – 91.4
-BGE-M3 (BAAI),bge-m3,0.0,0.0,78.53,64.2 – 92.0
-Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.0,1.2,79.56,70.1 – 92.2
-EmbeddingGemma-2 (Text),embeddinggemma-2,0.0,0.2,79.59,68.3 – 90.6
+Qwen3-Embedding-4B,qwen3-4b,100.0,51.6,97.56,96.5 – 98.4
+Nomic-Embed-v2-MoE,nomic-v2,0.0,22.9,97.2,95.3 – 98.3
+Bilge-Embedding-1B (TÜBİTAK),bilge-1b,0.0,16.0,97.2,96.5 – 98.3
+Multilingual-E5-Large,e5-large,0.0,0.0,96.99,95.3 – 97.9
+EmbeddingGemma-2 (Text),embeddinggemma-2,0.0,2.4,97.12,96.5 – 97.9
+BGE-M3 (BAAI),bge-m3,0.0,7.1,96.1,94.1 – 97.5
